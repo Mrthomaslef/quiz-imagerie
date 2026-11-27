@@ -421,18 +421,13 @@ h4 {
 
 .home-secondary-row {
   display: grid;
-  grid-template-columns: 1fr 1.35fr;
+  grid-template-columns: 1fr; /* « Ajouter » reste dans la barre du bas */
   gap: 8px;
 }
 
 .home-sec-btn {
   min-height: 46px;
   font-size: 0.88rem;
-}
-
-.home-propose-btn {
-  border-color: rgba(56, 225, 255, 0.35);
-  color: var(--cyan);
 }
 
 /* ==========================================

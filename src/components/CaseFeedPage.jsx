@@ -131,9 +131,6 @@ export default function CaseFeedPage({
               🎲 Aléatoire
             </button>
 
-            <a href="#/studio" className="btn btn-ghost home-sec-btn home-propose-btn">
-              ➕ Proposer une question
-            </a>
           </div>
         </div>
       </section>

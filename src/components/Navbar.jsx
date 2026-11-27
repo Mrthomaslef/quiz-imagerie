@@ -90,10 +90,6 @@ export default function Navbar({ onRandomCase }) {
             <span className="hide-xs">Aléatoire</span>
           </button>
 
-          <a href="#/studio" className="btn btn-primary btn-small nav-add-btn">
-            <span>+ Cas</span>
-          </a>
-
           <button
             type="button"
             className="nav-user-btn"
