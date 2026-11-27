@@ -22,6 +22,25 @@ export const MODALITIES = [
 
 // Référentiel complet de diagnostics ostéo-articulaires du Cotten (36 chapitres) + classiques pour l'autocomplétion
 export const DIAGNOSIS_DICTIONARY = [
+  "Tumeur maligne profonde des parties molles de la racine de la cuisse compliquée de thrombose veineuse ilio-fémorale tumorale (sarcome / lymphome)",
+  "Ostéite mandibulaire condensante et lytique avec atteinte du canal mandibulaire (V3)",
+  "Bursite / kyste synovial sous le ligament collatéral médial (LCM) du genou",
+  "Tumeur ténosynoviale à cellules géantes (TTCG / synovite villonodulaire) des parties molles du pied",
+  "Métastase osseuse ostéolytique hyperalgique (rachis / scapula) relevant d'une cimentoplastie antalgique",
+  "Récidive locale et nodule de perméation sous-cutané d'un chordome sacré",
+  "Tumeur desmoïde (fibromatose profonde) de la loge antérieure de la cuisse",
+  "Kyste acromio-claviculaire (« signe du Geyser ») sur rupture massive de la coiffe des rotateurs",
+  "Pseudo-lésion bénigne à contenu graisseux du massif articulaire cervical C5 (îlot médullaire graisseux / variante normale)",
+  "Métastase vertébrale lombaire (L2-L3) avec envahissement foraminal et masse paravertébrale droite",
+  "Métastase osseuse ostéolytique de la branche ilio-pubienne avec extension aux parties molles (et métastase musculaire de la cuisse)",
+  "Lipome profond de l'avant-bras distal et du poignet comprimant le nerf médian (syndrome du canal carpien secondaire)",
+  "Lésion ostéolytique métaphyso-corticale excentrée (fibrome chondromyxoïde / TCG métaphysaire / lésion indéterminée nécessitant biopsie)",
+  "Chondroblastome épiphysaire du tibia proximal",
+  "Sarcome des parties molles profondes de la loge antérieure de la cuisse (muscle droit fémoral)",
+  "Rechute sacrée de myélome multiple (plasmocytome sacré évolutif) avec fracture pathologique de S4",
+  "Discarthrose lombaire congestive pseudo-infectieuse (Modic 1 extensif / arthropathie microcristalline rachidienne)",
+  "Ostéite aseptique rhumatismale / ostéolyse distale de la clavicule",
+  "Dysplasie fibreuse de l'aile iliaque droite",
   "Tumeur desmoïde (fibromatose profonde) de la main",
   "Conflit fémoro-acétabulaire (CFA) avec hernie synoviale de Pitt du col fémoral",
   "Tumeur vasculaire ou mésenchymateuse évolutive des parties molles du bord ulnaire du poignet (malformation vasculaire / angioleiomyome)",
@@ -180,6 +199,782 @@ export const DIAGNOSIS_DICTIONARY = [
 ];
 
 export const INITIAL_CASES = [
+  {
+      "id": "mail-83",
+      "title": "Cas Imagerie #83",
+      "region": "hanche",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-83.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM et TDM de la racine de la cuisse — analysez cette masse tissulaire profonde des parties molles antérieures envahissant l'axe veineux ilio-fémoral.",
+      "diagnosis": "Tumeur maligne profonde des parties molles de la racine de la cuisse compliquée de thrombose veineuse ilio-fémorale tumorale (sarcome / lymphome)",
+      "synonyms": [
+          "Sarcome ou lymphome profond de la racine de la cuisse avec thrombose veineuse fémoro-iliaque tumorale",
+          "Tumeur maligne des parties molles inguino-fémorales (sarcome / lymphome)",
+          "Sarcome des tissus mous de la racine de la cuisse avec envahissement veineux ilio-fémoral"
+      ],
+      "requiredKeywords": [
+          [
+              "sarcome",
+              "lymphome",
+              "tumeur maligne"
+          ],
+          [
+              "cuisse",
+              "fémorale",
+              "ilio-fémorale",
+              "thrombose",
+              "hanche"
+          ]
+      ],
+      "distractors": [
+          "Hématome du muscle ilio-psoas",
+          "Bursite ilio-pectinée simple",
+          "Lipome profond bénin du scarpa"
+      ],
+      "keySigns": [
+          "Volumineuse masse tissulaire infiltrante profonde de la loge antérieure de la racine de la cuisse et du carrefour inguino-crural",
+          "Envahissement vasculaire contigu avec thrombose d'allure tumorale de l'axe veineux fémoro-iliaque",
+          "Indication de microbiopsie percutanée scanno-guidée pour différencier un sarcome des parties molles d'un lymphome"
+      ],
+      "explanation": "Une masse tissulaire profonde infiltrante de la racine de la cuisse révélée par une thrombose veineuse ilio-fémorale tumorale impose une biopsie percutanée sous scanner à la recherche d'un sarcome des parties molles ou d'un lymphome."
+  },
+  {
+      "id": "mail-84",
+      "title": "Cas Imagerie #84",
+      "region": "dysostose",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-84.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM et IRM mandibulaire — observez l'ostéocondensation mêlée de foyers d'ostéolyse traversant le canal mandibulaire en regard d'une molaire cariée.",
+      "diagnosis": "Ostéite mandibulaire condensante et lytique avec atteinte du canal mandibulaire (V3)",
+      "synonyms": [
+          "Ostéite mandibulaire (infectieuse d'origine dentaire vs ostéite inflammatoire chronique / SAPHO)",
+          "Ostéomyélite / ostéite condensante de la mandibule avec atteinte du canal alvéolaire inférieur",
+          "Ostéite mandibulaire"
+      ],
+      "requiredKeywords": [
+          [
+              "ostéite",
+              "osteite",
+              "ostéomyélite",
+              "osteomyelite"
+          ],
+          [
+              "mandibulaire",
+              "mandibule",
+              "dentaire",
+              "mâchoire"
+          ]
+      ],
+      "distractors": [
+          "Améloblastome kystique multiloculaire",
+          "Kyste dentigère simple non compliqué",
+          "Ostéome solitaire du bord basilaire mandibulaire"
+      ],
+      "keySigns": [
+          "Ostéocondensation étendue de la branche horizontale et de l'angle mandibulaire associée à des foyers d'ostéolyse corticale",
+          "Extension inflammatoire au travers du canal mandibulaire (trajet du nerf alvéolaire inférieur V3) et réaction périostée appositionnelle",
+          "Ostéolyse coronale molaire en regard orientant vers une porte d'entrée odontogène (ou ostéite inflammatoire chronique)"
+      ],
+      "explanation": "L'association d'une sclérose médullaire extensive, de plages d'ostéolyse perméative, d'une réaction périostée et d'une infiltration du canal mandibulaire (V3) en regard d'une lésion dentaire caractérise une ostéite mandibulaire."
+  },
+  {
+      "id": "mail-85",
+      "title": "Cas Imagerie #85",
+      "region": "genou",
+      "modality": "IRM",
+      "difficulty": 1,
+      "image": "./figures/mails/mail-85.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du genou — analysez cette formation bien limitée en franc hypersignal liquide située en profondeur du ligament collatéral médial (LCM).",
+      "diagnosis": "Bursite / kyste synovial sous le ligament collatéral médial (LCM) du genou",
+      "synonyms": [
+          "Bursite du ligament collatéral médial (LCM)",
+          "Kyste synovial / méniscal sous le ligament collatéral médial (LLI)",
+          "Lésion kystique bénigne sous le LCM du genou"
+      ],
+      "requiredKeywords": [
+          [
+              "kyste",
+              "kystique",
+              "bursite"
+          ],
+          [
+              "lcm",
+              "lli",
+              "collatéral médial",
+              "collateral medial",
+              "genou"
+          ]
+      ],
+      "distractors": [
+          "Synovialosarcome juxta-articulaire du genou",
+          "Schwannome du nerf saphène",
+          "Tumeur à cellules géantes du condyle fémoral médial"
+      ],
+      "keySigns": [
+          "Collection bien circonscrite en franc hypersignal T2 liquidien pur logée sous le plan du ligament collatéral médial (LCM / bourse de Voshell)",
+          "Paroi fine et régulière sans bourgeon charnu endokystique ni prise de contraste tissulaire nodulaire",
+          "Confirmation et infiltration cortisonée possibles sous contrôle échographique"
+      ],
+      "explanation": "Cette image purement liquidienne bien limitée située en profondeur du ligament collatéral médial (bourse de Voshell / kyste para-méniscal) est bénigne, tout en devant toujours vérifier en échographie/IRM l'absence de portion tissulaire (diagnostic différentiel du synovialosarcome sous le LCM)."
+  },
+  {
+      "id": "mail-86",
+      "title": "Cas Imagerie #86",
+      "region": "jambe-cheville-pied",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-86.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du pied — analysez cette masse nodulaire des parties molles bien limitée, de signal bas en T1/T2 et faiblement rehaussée.",
+      "diagnosis": "Tumeur ténosynoviale à cellules géantes (TTCG / synovite villonodulaire) des parties molles du pied",
+      "synonyms": [
+          "Tumeur ténosynoviale à cellules géantes (TTCG) du pied",
+          "Synovite villonodulaire pigmentée (SVN) nodulaire / bursale du pied",
+          "TTCG bursale ou ténosynoviale du pied"
+      ],
+      "requiredKeywords": [
+          [
+              "ténosynoviale",
+              "tenosynoviale",
+              "ttcg",
+              "villonodulaire",
+              "svn",
+              "cellules géantes"
+          ]
+      ],
+      "distractors": [
+          "Fibromatose plantaire superficielle (maladie de Ledderhose)",
+          "Lipome sous-cutané du pied",
+          "Névrome de Morton du 3e espace intermétatarsien"
+      ],
+      "keySigns": [
+          "Masse nodulaire bien circonscrite à point de départ bursal ou ténosynovial au niveau du pied",
+          "Hyposignal T1 et T2 marqué témoignant d'une pigmentation riche en hémosidérine",
+          "Rehaussement modéré après injection de gadolinium sans nécrose centrale"
+      ],
+      "explanation": "Une masse nodulaire bien limitée de topographie bursale ou péri-tendineuse au pied présentant un hyposignal T2 franc (lié aux dépôts d'hémosidérine) et un rehaussement faible oriente vers une tumeur ténosynoviale à cellules géantes (TTCG)."
+  },
+  {
+      "id": "mail-87",
+      "title": "Cas Imagerie #87",
+      "region": "rachis",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-87.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM rachidienne et scapulaire chez des patients oncologiques — analysez le tassement vertébral évolutif et l'ostéolyse scapulaire irradiée discutés pour cimentoplastie antalgique.",
+      "diagnosis": "Métastase osseuse ostéolytique hyperalgique (rachis / scapula) relevant d'une cimentoplastie antalgique",
+      "synonyms": [
+          "Fracture-tassement vertébrale pathologique / métastase osseuse relevant d'une cimentoplastie",
+          "Métastase osseuse ostéolytique (cancer du rein / thyroïde) avec indication de cimentoplastie",
+          "Lésion osseuse secondaire hyperalgique post-radiothérapie"
+      ],
+      "requiredKeywords": [
+          [
+              "métastase",
+              "metastase",
+              "secondaire",
+              "tassement",
+              "cimentoplastie"
+          ],
+          [
+              "rachis",
+              "vertébrale",
+              "vertebrale",
+              "scapula",
+              "scapulaire"
+          ]
+      ],
+      "distractors": [
+          "Spondylodiscite tuberculeuse (mal de Pott)",
+          "Angiome vertébral quiescent non compliqué",
+          "Maladie de Paget vertébrale"
+      ],
+      "keySigns": [
+          "Fracture-tassement vertébrale en majoration mécanique ou ostéolyse résiduelle post-radiothérapie stéréotaxique",
+          "Douleurs mécaniques persistantes par insuffisance structurale de l'os porteur ou de la glène/scapula",
+          "Indication de consolidation percutanée antalgique par cimentoplastie sous contrôle TDM/fluoroscopique"
+      ],
+      "explanation": "Après contrôle tumoral local par traitement systémique ou radiothérapie stéréotaxique, la persistance de douleurs mécaniques sur un tassement vertébral évolutif ou une ostéolyse scapulaire constitue une indication classique de cimentoplastie antalgique."
+  },
+  {
+      "id": "mail-88",
+      "title": "Cas Imagerie #88",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-88.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM sacro-coccygienne — analysez le pôle supérieur de la cavité traitée et l'apparition d'un nodule de perméation dans les parties molles sous-cutanées à distance.",
+      "diagnosis": "Récidive locale et nodule de perméation sous-cutané d'un chordome sacré",
+      "synonyms": [
+          "Récidive de chordome sacré (locale et sous-cutanée)",
+          "Chordome sacro-coccygien récidivant avec nodule sous-cutané",
+          "Chordome du sacrum"
+      ],
+      "requiredKeywords": [
+          [
+              "chordome"
+          ],
+          [
+              "récidive",
+              "recidive",
+              "sacrum",
+              "sacré",
+              "sacre",
+              "sous-cutané"
+          ]
+      ],
+      "distractors": [
+          "Kyste pilonidal sacro-coccygien infecté",
+          "Kyste de Tarlov sacré géant",
+          "Schwannome sacré bénin"
+      ],
+      "keySigns": [
+          "Nodule tissulaire lobulé en franc hypersignal T2 réapparu au pôle supérieur du lit tumoral sacré traité",
+          "Seconde localisation nodulaire sous-cutanée à distance sur la voie d'abord ou par dissémination locale",
+          "Architecture lobulée mucoïde en hypersignal T2 caractéristique du chordome"
+      ],
+      "explanation": "Le chordome sacré est caractérisé par un fort potentiel de récidive locorégionale et d'ensemencement le long des voies d'abord (nodules sous-cutanés en franc hypersignal T2), nécessitant une réévaluation multidisciplinaire en RCP sarcome."
+  },
+  {
+      "id": "mail-89",
+      "title": "Cas Imagerie #89",
+      "region": "hanche",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-89.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la cuisse — analysez cette masse profonde de la loge antérieure comportant des bandes linéaires en franc hyposignal T1 et T2.",
+      "diagnosis": "Tumeur desmoïde (fibromatose profonde) de la loge antérieure de la cuisse",
+      "synonyms": [
+          "Tumeur desmoïde de la cuisse",
+          "Fibromatose profonde (desmoïde) intramusculaire de la cuisse",
+          "Tumeur desmoïde (fibromatose agressive)"
+      ],
+      "requiredKeywords": [
+          [
+              "desmoïde",
+              "desmoide",
+              "fibromatose"
+          ]
+      ],
+      "distractors": [
+          "Myxome intramusculaire du quadriceps",
+          "Liposarcome myxoïde de la cuisse",
+          "Hématome intramusculaire aigu"
+      ],
+      "keySigns": [
+          "Masse tissulaire profonde de la loge antérieure de la cuisse allongée selon l'axe musculo-aponévrotique",
+          "Bandes internes en franc hyposignal T1 et T2 non rehaussées correspondant aux faisceaux de collagène dense",
+          "Survenue possible sur le site d'un antécédent ancien de déchirure musculaire traumatique"
+      ],
+      "explanation": "La présence de bandes en franc hyposignal T1 et T2 (contingent collagénique dense) au sein d'une masse profonde infiltrante de la cuisse est caractéristique d'une tumeur desmoïde (fibromatose profonde)."
+  },
+  {
+      "id": "mail-90",
+      "title": "Cas Imagerie #90",
+      "region": "epaule",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-90.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de l'épaule — observez la rupture transfixiante de la coiffe des rotateurs communicant avec un volumineux kyste sus-acromio-claviculaire.",
+      "diagnosis": "Kyste acromio-claviculaire (« signe du Geyser ») sur rupture massive de la coiffe des rotateurs",
+      "synonyms": [
+          "Signe du Geyser (kyste acromio-claviculaire sur rupture de la coiffe des rotateurs)",
+          "Kyste synovial acromio-claviculaire associé à une rupture transfixiante de la coiffe",
+          "Arthropathie acromio-claviculaire avec kyste du Geyser et rupture de coiffe"
+      ],
+      "requiredKeywords": [
+          [
+              "geyser",
+              "kyste"
+          ],
+          [
+              "acromio-claviculaire",
+              "acromioclaviculaire",
+              "coiffe",
+              "épaule",
+              "epaule"
+          ]
+      ],
+      "distractors": [
+          "Sarcome des parties molles sus-scapulaires",
+          "Lipome sous-cutané de la région acromiale",
+          "Abcès septique acromio-claviculaire"
+      ],
+      "keySigns": [
+          "Volumineuse formation kystique liquidienne sous-cutanée érigée au-dessus de l'articulation acromio-claviculaire (« signe du Geyser »)",
+          "Rupture massive transfixiante de la coiffe des rotateurs avec ascension céphalique humérale",
+          "Fin pertuis de communication à travers la capsule inférieure dégénérative de l'articulation acromio-claviculaire"
+      ],
+      "explanation": "Le « signe du Geyser » correspond à la décompression du liquide synovial gléno-huméral et sous-acromio-deltoïdien (dans le cadre d'une rupture massive de la coiffe des rotateurs) à travers une articulation acromio-claviculaire arthrosique jusqu'aux parties molles sous-cutanées."
+  },
+  {
+      "id": "mail-91",
+      "title": "Cas Imagerie #91",
+      "region": "rachis",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-91.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM du rachis cervical (C5) — analysez cette zone hypodense à contenu graisseux et trabéculation conservée du massif articulaire gauche.",
+      "diagnosis": "Pseudo-lésion bénigne à contenu graisseux du massif articulaire cervical C5 (îlot médullaire graisseux / variante normale)",
+      "synonyms": [
+          "Trame osseuse normale à contenu graisseux du massif articulaire cervical (pseudo-lésion bénigne)",
+          "Infiltration graisseuse focale bénigne / angiome du massif articulaire de C5",
+          "Variante trabéculaire graisseuse bénigne du massif articulaire cervical"
+      ],
+      "requiredKeywords": [
+          [
+              "graisseux",
+              "graisseuse",
+              "bénin",
+              "bénigne",
+              "normale",
+              "angiome"
+          ],
+          [
+              "massif articulaire",
+              "articulaire",
+              "c5",
+              "cervical",
+              "rachis"
+          ]
+      ],
+      "distractors": [
+          "Métastase ostéolytique agressive de l'arc postérieur de C5",
+          "Ostéoblastome du massif articulaire cervical",
+          "Kyste osseux anévrismal cervical"
+      ],
+      "keySigns": [
+          "Plage hypodense de densité graisseuse négative au sein du massif articulaire gauche de C5",
+          "Persistance de quelques travées spongieuses régulières et respect intégral d'une corticale fine continue",
+          "Absence d'envahissement des parties molles ou du foramen transversaire (« Don't touch lesion »)"
+      ],
+      "explanation": "Une clarté bien limitée à densité graisseuse avec respect complet d'une corticale fine au sein d'un massif articulaire cervical chez un sujet asymptomatique correspond à une involution graisseuse trabéculaire bénigne (ou petit angiome osseux) ne nécessitant pas de biopsie."
+  },
+  {
+      "id": "mail-92",
+      "title": "Cas Imagerie #92",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-92.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM lombaire axiale — analysez l'ostéolyse vertébrale L2-L3 étendue dans le foramen droit et la masse paravertébrale/psoas adjacente.",
+      "diagnosis": "Métastase vertébrale lombaire (L2-L3) avec envahissement foraminal et masse paravertébrale droite",
+      "synonyms": [
+          "Métastase ostéolytique vertébrale lombaire (L2-L3) avec extension paravertébrale et foraminale",
+          "Lésion secondaire vertébrale lombaire avec engainement radiculaire L3",
+          "Métastase rachidienne lombaire"
+      ],
+      "requiredKeywords": [
+          [
+              "métastase",
+              "metastase",
+              "secondaire"
+          ],
+          [
+              "vertébrale",
+              "vertebrale",
+              "lombaire",
+              "rachis",
+              "paravertébrale",
+              "foraminal"
+          ]
+      ],
+      "distractors": [
+          "Hernie discale foraminale droite L2-L3",
+          "Schwannome bénin de la racine L3",
+          "Kyste synovial articulaire postérieur lombaire"
+      ],
+      "keySigns": [
+          "Remplacement tumoral ostéolytique du corps vertébral et du pédicule droit en L2-L3",
+          "Volumineuse composante tissulaire extra-osseuse envahissant le muscle psoas droit et le foramen intervertébral (engainant la racine L3)",
+          "Extension épidurale antéro-latérale associée accessible à une biopsie scanno-guidée de la masse paravertébrale"
+      ],
+      "explanation": "L'association d'une destruction ostéolytique vertébro-pédiculaire L2-L3, d'un envahissement foraminal engainant la racine L3 et d'une masse tissulaire paravertébrale droite est caractéristique d'une métastase vertébrale agressive."
+  },
+  {
+      "id": "mail-93",
+      "title": "Cas Imagerie #93",
+      "region": "hanche",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-93.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM du bassin et des cuisses — analysez l'ostéolyse agressive de la branche ilio-pubienne gauche ainsi que la masse tissulaire intramusculaire du vaste intermédiaire.",
+      "diagnosis": "Métastase osseuse ostéolytique de la branche ilio-pubienne avec extension aux parties molles (et métastase musculaire de la cuisse)",
+      "synonyms": [
+          "Métastase ostéolytique de la branche ilio-pubienne avec envahissement des parties molles",
+          "Lésions secondaires osseuse pelvienne (branche ilio-pubienne) et musculaire (vaste intermédiaire)",
+          "Métastase osseuse pelvienne agressive"
+      ],
+      "requiredKeywords": [
+          [
+              "métastase",
+              "metastase",
+              "secondaire",
+              "ostéolyse"
+          ],
+          [
+              "ilio-pubienne",
+              "pubienne",
+              "bassin",
+              "hanche",
+              "cuisse"
+          ]
+      ],
+      "distractors": [
+          "Fracture par insuffisance osseuse du cadre obturateur",
+          "Dysplasie fibreuse kystisée de la branche ilio-pubienne",
+          "Myosite ossifiante circonscrite du quadriceps"
+      ],
+      "keySigns": [
+          "Destruction ostéolytique corticale de la branche ilio-pubienne gauche avec masse tissulaire extra-osseuse",
+          "Seconde masse tissulaire hétérogène intramusculaire profonde développée dans le muscle vaste intermédiaire",
+          "Cibles accessibles à une microbiopsie percutanée sous contrôle TDM"
+      ],
+      "explanation": "La coexistence d'une ostéolyse destructrice de la branche ilio-pubienne avec masse des parties molles et d'une lésion tissulaire intramusculaire du quadriceps signe une dissémination métastatique (ici prostatique/pulmonaire) confirmée par biopsie sous scanner."
+  },
+  {
+      "id": "mail-94",
+      "title": "Cas Imagerie #94",
+      "region": "main-poignet",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-94.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de l'avant-bras distal et du poignet — analysez cette masse de signal purement graisseux qui refoule le nerf médian et suit l'axe radial jusqu'au canal carpien.",
+      "diagnosis": "Lipome profond de l'avant-bras distal et du poignet comprimant le nerf médian (syndrome du canal carpien secondaire)",
+      "synonyms": [
+          "Lipome profond de l'avant-bras et du canal carpien refoulant le nerf médian",
+          "Tumeur lipomateuse profonde du poignet avec compression du nerf médian",
+          "Lipome compressif du nerf médian au poignet"
+      ],
+      "requiredKeywords": [
+          [
+              "lipome",
+              "lipomateuse"
+          ],
+          [
+              "médian",
+              "median",
+              "canal carpien",
+              "poignet",
+              "avant-bras"
+          ]
+      ],
+      "distractors": [
+          "Schwannome du nerf médian",
+          "Fibrolipohamartome intrinsèque du nerf médian",
+          "Kyste arthrosynovial palmaire radio-carpien"
+      ],
+      "keySigns": [
+          "Masse lobulée bien limitée en franc hypersignal T1 homogène identique à la graisse sous-cutanée",
+          "Extension le long du pédicule radial à l'avant-bras distal jusqu'à l'entrée du canal carpien",
+          "Refoulement extrinsèque du nerf médian expliquant la symptomatologie de syndrome du canal carpien à l'EMG"
+      ],
+      "explanation": "Ce lipome profond de l'avant-bras distal s'engageant à l'entrée du canal carpien entraîne un refoulement marqué du nerf médian vers l'artère radiale, dont le repérage pré-opératoire précis en IRM est indispensable avant exérèse chirurgicale."
+  },
+  {
+      "id": "mail-95",
+      "title": "Cas Imagerie #95",
+      "region": "genou",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-95.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM — analysez la topographie métaphysaire et corticale excentrée de cette lésion ostéolytique qui écarte l'hypothèse d'un chondroblastome épiphysaire.",
+      "diagnosis": "Lésion ostéolytique métaphyso-corticale excentrée (fibrome chondromyxoïde / TCG métaphysaire / lésion indéterminée nécessitant biopsie)",
+      "synonyms": [
+          "Lésion ostéolytique métaphysaire et corticale excentrée (non chondroblastome)",
+          "Tumeur osseuse métaphyso-corticale (fibrome chondromyxoïde / TCG / ostéosarcome) imposant une biopsie avant cryoablation",
+          "Lésion lytique corticale et métaphysaire"
+      ],
+      "requiredKeywords": [
+          [
+              "métaphysaire",
+              "metaphysaire",
+              "corticale",
+              "fibrome",
+              "tcg",
+              "biopsie",
+              "ostéolytique"
+          ]
+      ],
+      "distractors": [
+          "Chondroblastome épiphysaire typique",
+          "Énostose (îlot condensant bénin)",
+          "Infarctus osseux centro-médullaire classique"
+      ],
+      "keySigns": [
+          "Ostéolyse excentrée développée à cheval sur la corticale et la région métaphysaire (et non strictement épiphysaire)",
+          "Soufflure et amincissement cortical avec liseré d'ostéosclérose endosté partiel",
+          "Impossibilité de retenir un chondroblastome sur la topographie métaphyso-corticale, imposant une biopsie histologique préalable à tout geste d'ablation thermique"
+      ],
+      "explanation": "Le chondroblastome étant quasi exclusivement épiphysaire (ou apophysaire), une lésion ostéolytique de topographie métaphysaire et corticale ne peut pas être traitée par cryoablation sans preuve anatomopathologique préalable (biopsie)."
+  },
+  {
+      "id": "mail-96",
+      "title": "Cas Imagerie #96",
+      "region": "genou",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-96.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM du genou chez un adolescent de 17 ans — analysez cette lésion ostéolytique bien limitée finement cerclée de l'épiphyse tibiale proximale.",
+      "diagnosis": "Chondroblastome épiphysaire du tibia proximal",
+      "synonyms": [
+          "Chondroblastome du tibia proximal",
+          "Chondroblastome épiphysaire du genou",
+          "Chondroblastome"
+      ],
+      "requiredKeywords": [
+          [
+              "chondroblastome"
+          ]
+      ],
+      "distractors": [
+          "Ostéosarcome conventionnel métaphysaire du tibia proximal",
+          "Abcès de Brodie métaphysaire",
+          "Infarctus osseux tibial"
+      ],
+      "keySigns": [
+          "Lésion ostéolytique géographique bien circonscrite de type Lodwick IA siégeant dans l'épiphyse tibiale proximale au voisinage du cartilage de conjugaison",
+          "Fin liseré d'ostéosclérose marginale continue et petites calcifications matricielles chondroïdes punctiformes",
+          "Terrain typique de l'adolescent en fin de croissance (17 ans)"
+      ],
+      "explanation": "Une lésion ostéolytique épiphysaire bien limitée entourée d'un fin liseré de sclérose au tibia proximal chez un adolescent de 17 ans évoque en première intention un chondroblastome épiphysaire, confirmé par microbiopsie scanno-guidée."
+  },
+  {
+      "id": "mail-97",
+      "title": "Cas Imagerie #97",
+      "region": "hanche",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-97.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la cuisse — analysez cette masse tissulaire profonde non graisseuse de 53 mm développée au sein du muscle droit fémoral (loge antérieure).",
+      "diagnosis": "Sarcome des parties molles profondes de la loge antérieure de la cuisse (muscle droit fémoral)",
+      "synonyms": [
+          "Sarcome des tissus mous de la loge antérieure de la cuisse (droit fémoral)",
+          "Tumeur mésenchymateuse maligne profonde non graisseuse de la cuisse (sarcome)",
+          "Sarcome profond intramusculaire du quadriceps"
+      ],
+      "requiredKeywords": [
+          [
+              "sarcome"
+          ],
+          [
+              "cuisse",
+              "droit fémoral",
+              "quadriceps",
+              "parties molles",
+              "tissus mous"
+          ]
+      ],
+      "distractors": [
+          "Lipome intramusculaire bénin du droit fémoral",
+          "Kyste synovial articulaire de hanche",
+          "Calcification de tendinopathie du droit fémoral"
+      ],
+      "keySigns": [
+          "Masse tissulaire profonde sous-aponévrotique non graisseuse de plus de 5 cm (53 mm de grand axe) au sein du muscle droit fémoral",
+          "Signal T2 hétérogène et prise de contraste tissulaire intense",
+          "Règle d'or oncologique : toute masse des parties molles profonde et/ou > 5 cm non graisseuse est suspecte de sarcome jusqu'à preuve histologique (microbiopsie écho-guidée)"
+      ],
+      "explanation": "Toute masse profonde (sous le fascia superficiel), non graisseuse et de grand axe > 5 cm (ici 53 mm dans le muscle droit fémoral) est très suspecte de sarcome des parties molles et impose une microbiopsie écho-guidée et un scanner TAP."
+  },
+  {
+      "id": "mail-98",
+      "title": "Cas Imagerie #98",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-98.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du sacrum — analysez la fracture pathologique de S4 et la masse tissulaire médiane rehaussée chez un patient suivi pour myélome multiple.",
+      "diagnosis": "Rechute sacrée de myélome multiple (plasmocytome sacré évolutif) avec fracture pathologique de S4",
+      "synonyms": [
+          "Localisation sacrée évolutive de myélome multiple (plasmocytome sacré) avec fracture pathologique",
+          "Myélome multiple / plasmocytome du sacrum en progression",
+          "Rechute osseuse sacrée de myélome multiple"
+      ],
+      "requiredKeywords": [
+          [
+              "myélome",
+              "myelome",
+              "plasmocytome"
+          ],
+          [
+              "sacrum",
+              "sacrée",
+              "sacree",
+              "s4",
+              "rachis"
+          ]
+      ],
+      "distractors": [
+          "Kyste de Tarlov sacré simple",
+          "Ostéose iliaque condensante bénigne",
+          "Tératome sacro-coccygien bénin"
+      ],
+      "keySigns": [
+          "Masse tissulaire sacrée médiane prenant le contraste en IRM, concordante avec un foyer hypermétabolique",
+          "Fracture pathologique associée de la pièce sacrée S4 gauche sur os infiltré et antérieurement irradié",
+          "Traduction d'une progression locale de myélome multiple"
+      ],
+      "explanation": "La persistance ou réapparition d'une masse tissulaire médiane rehaussée au sein du sacrum irradié, corrélée à un hypermétabolisme et à une fracture pathologique de S4, signe une rechute locale de myélome multiple."
+  },
+  {
+      "id": "mail-99",
+      "title": "Cas Imagerie #99",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-99.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM et IRM du rachis lombaire — observez les pincements discaux étagés calcifiés et l'intense œdème congestif en miroir des corps vertébraux L2 à L5.",
+      "diagnosis": "Discarthrose lombaire congestive pseudo-infectieuse (Modic 1 extensif / arthropathie microcristalline rachidienne)",
+      "synonyms": [
+          "Discarthrose lombaire étagée en poussée congestive (Modic 1) avec composante microcristalline",
+          "Remaniements congestifs vertébraux lombaires (Modic 1) sur discarthrose sévère (diagnostic différentiel de spondylodiscite)",
+          "Poussée inflammatoire congestive de discarthrose lombaire"
+      ],
+      "requiredKeywords": [
+          [
+              "discarthrose",
+              "congestive",
+              "modic",
+              "spondylodiscite",
+              "microcristaux",
+              "chondrocalcinose"
+          ],
+          [
+              "lombaire",
+              "rachis",
+              "vertébrale",
+              "vertebrale"
+          ]
+      ],
+      "distractors": [
+          "Fracture traumatique de Chance",
+          "Hémangiome vertébral typique quiescent",
+          "Spondylolisthésis par lyse isthmique L5-S1 isolé"
+      ],
+      "keySigns": [
+          "Pincements discaux lombaires étagés sévères associés à des calcifications discales d'allure microcristalline au scanner",
+          "Œdème médullaire congestif étendu des corps vertébraux L2 à L5 en franc hypersignal T2 avec infiltrat des parties molles paravertébrales",
+          "Nécessité d'une IRM rachidienne dédiée injectée pour éliminer formellement une spondylodiscite infectieuse devant cette poussée congestive pseudo-septique"
+      ],
+      "explanation": "Une discarthrose lombaire sévère à composante microcristalline peut donner une poussée congestive floride (Modic 1 extensif de L2 à L5 avec infiltration des parties molles) mimant une spondylodiscite infectieuse."
+  },
+  {
+      "id": "mail-100",
+      "title": "Cas Imagerie #100",
+      "region": "epaule",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-100.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de l'épaule centrée sur l'articulation acromio-claviculaire — observez l'œdème osseux intense strictement localisé au quart distal de la clavicule sans atteinte en miroir du versant acromial.",
+      "diagnosis": "Ostéite aseptique rhumatismale / ostéolyse distale de la clavicule",
+      "synonyms": [
+          "Ostéite aseptique rhumatismale de la clavicule distale",
+          "Ostéolyse distale de la clavicule",
+          "Ostéite inflammatoire claviculaire distale (SAPHO / spondyloarthrite)"
+      ],
+      "requiredKeywords": [
+          [
+              "ostéite",
+              "osteite",
+              "ostéolyse",
+              "osteolyse"
+          ],
+          [
+              "clavicule",
+              "claviculaire",
+              "acromio-claviculaire"
+          ]
+      ],
+      "distractors": [
+          "Arthropathie acromio-claviculaire mécanique dégénérative bilatérale en miroir",
+          "Luxation acromio-claviculaire aiguë stade III de Rockwood",
+          "Ostéonécrose de la tête humérale"
+      ],
+      "keySigns": [
+          "Œdème médullaire franc en hypersignal T2 Fat-Sat occupant l'extrémité distale de la clavicule",
+          "Absence d'atteinte œdémateuse en miroir sur le versant acromial (en défaveur d'une simple arthropathie mécanique)",
+          "Sensibilité spectaculaire aux AINS et à la corticothérapie orientant vers une ostéite aseptique rhumatismale"
+      ],
+      "explanation": "Un œdème osseux franc de l'extrémité distale de la clavicule sans atteinte acromiale en miroir est en défaveur d'une simple arthropathie mécanique et oriente vers une ostéite aseptique rhumatismale (ou une ostéolyse distale de la clavicule)."
+  },
+  {
+      "id": "mail-101",
+      "title": "Cas Imagerie #101",
+      "region": "hanche",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-101.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM du bassin — analysez cette lésion intramédullaire bien limitée de l'aile iliaque droite présentant une matrice en « verre dépoli ».",
+      "diagnosis": "Dysplasie fibreuse de l'aile iliaque droite",
+      "synonyms": [
+          "Dysplasie fibreuse de l'os iliaque",
+          "Dysplasie fibreuse pelvienne (aile iliaque)",
+          "Lésion fibro-osseuse en verre dépoli de l'aile iliaque (dysplasie fibreuse)"
+      ],
+      "requiredKeywords": [
+          [
+              "dysplasie",
+              "fibreuse",
+              "verre dépoli"
+          ],
+          [
+              "iliaque",
+              "bassin",
+              "hanche"
+          ]
+      ],
+      "distractors": [
+          "Sarcome d'Ewing de l'aile iliaque",
+          "Ostéosarcome conventionnel de l'os iliaque",
+          "Fracture sacrée par insuffisance osseuse"
+      ],
+      "keySigns": [
+          "Lésion intramédullaire expansile bien circonscrite de l'aile iliaque droite à matrice dense homogène en « verre dépoli »",
+          "Liseré de sclérose périphérique continu sans rupture corticale ni réaction périostée agressive",
+          "Intérêt d'un scanner sans injection de référence pour confirmer l'absence de rehaussement tissulaire au sein du verre dépoli"
+      ],
+      "explanation": "L'aspect matriciel en « verre dépoli » bien limité par une coque corticale continue au sein de l'aile iliaque est caractéristique d'une dysplasie fibreuse (à confirmer sur une acquisition TDM sans injection pour ne pas confondre prise de contraste et verre dépoli)."
+  },
   {
       "id": "mail-64",
       "title": "Cas Imagerie #64",
