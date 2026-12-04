@@ -22,6 +22,20 @@ export const MODALITIES = [
 
 // Référentiel complet de diagnostics ostéo-articulaires du Cotten (36 chapitres) + classiques pour l'autocomplétion
 export const DIAGNOSIS_DICTIONARY = [
+  "Lésion tumorale paravertébrale droite en T1 (envahissement du plexus brachial)",
+  "Lipome sous-cutané superficiel simple de la jambe",
+  "Malformation vasculaire des parties molles périscapulaires (région dorsale)",
+  "Lésion osseuse costale évolutive compliquée de microfracture corticale",
+  "Lipome profond sous-glutéal (tumeur lipomateuse profonde sous le grand glutéal)",
+  "Spondylodiscite inflammatoire aseptique de Romanus / Andersson (spondyloarthrite axiale thoracique T5-T6)",
+  "Synovite villonodulaire (TTCG) du genou avec caillot intra-articulaire sous-patellaire",
+  "Cytostéatonécrose sous-cutanée calcifiée (fat necrosis) de la cuisse / région poplitée",
+  "Conflit du coussinet graisseux suprapatellaire (suprapatellar fat pad impingement)",
+  "Lésion lipomateuse profonde sur un axe vasculo-nerveux du genou (lipome / fibrolipohamartome)",
+  "Lésion osseuse maligne agressive de l'aile iliaque droite (métastase / plasmocytome / sarcome osseux)",
+  "Masse tissulaire cervicale profonde au contact du plexus brachial (TBGNP / tumeur desmoïde)",
+  "Bursite ilio-pectinée (épanchement de la bourse du psoas / collection du muscle iliaque)",
+  "Masse tissulaire profonde juxta-corticale de la métaphyse fémorale distale (synovialosarcome / malformation vasculaire)",
   "Tumeur maligne profonde des parties molles de la racine de la cuisse compliquée de thrombose veineuse ilio-fémorale tumorale (sarcome / lymphome)",
   "Ostéite mandibulaire condensante et lytique avec atteinte du canal mandibulaire (V3)",
   "Bursite / kyste synovial sous le ligament collatéral médial (LCM) du genou",
@@ -199,6 +213,601 @@ export const DIAGNOSIS_DICTIONARY = [
 ];
 
 export const INITIAL_CASES = [
+  {
+      "id": "mail-102",
+      "title": "Cas Imagerie #102",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-102.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM cervico-thoracique — analysez la région paravertébrale droite à hauteur de T1 au contact de l'origine du plexus brachial.",
+      "diagnosis": "Lésion tumorale paravertébrale droite en T1 (envahissement du plexus brachial)",
+      "synonyms": [
+          "Tumeur paravertébrale droite en T1 avec atteinte du plexus brachial",
+          "Envahissement tumoral paravertébral thoracique supérieur (T1) / syndrome de Pancoast-Tobias",
+          "Localisation secondaire paravertébrale droite en T1"
+      ],
+      "requiredKeywords": [
+          [
+              "paravertébrale",
+              "paravertebrale",
+              "plexus",
+              "pancoast",
+              "métastase",
+              "tumeur"
+          ],
+          [
+              "t1",
+              "brachial",
+              "rachis",
+              "thoracique",
+              "cervical"
+          ]
+      ],
+      "distractors": [
+          "Hernie discale cervicale molle C7-T1 isolée",
+          "Kyste arachnoïdien radiculaire simple",
+          "Méningocèle thoracique latérale bénigne"
+      ],
+      "keySigns": [
+          "Infiltration tissulaire paravertébrale droite à la charnière cervico-thoracique (étage T1)",
+          "Contact direct et menace d'engainement sur la racine T1 et le tronc inférieur du plexus brachial",
+          "Indication d'IRM cervico-thoracique et du plexus brachial dédiée avec injection de gadolinium"
+      ],
+      "explanation": "Une atteinte tissulaire paravertébrale à hauteur de T1 au contact du plexus brachial explique une symptomatologie neurologique du membre supérieur et justifie une IRM dédiée du plexus brachial avec injection plutôt qu'une simple échographie périphérique."
+  },
+  {
+      "id": "mail-103",
+      "title": "Cas Imagerie #103",
+      "region": "jambe-cheville-pied",
+      "modality": "IRM",
+      "difficulty": 1,
+      "image": "./figures/mails/mail-103.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la jambe — analysez cette formation sous-cutanée bien encapsulée de signal identique à la graisse normale.",
+      "diagnosis": "Lipome sous-cutané superficiel simple de la jambe",
+      "synonyms": [
+          "Lipome superficiel simple de la jambe",
+          "Lipome sous-cutané bénin",
+          "Tumeur lipomateuse superficielle bénigne"
+      ],
+      "requiredKeywords": [
+          [
+              "lipome",
+              "lipomateuse"
+          ]
+      ],
+      "distractors": [
+          "Liposarcome dédifférencié profond",
+          "Sarcome superficiel non graisseux",
+          "Hématome sous-cutané enkysté"
+      ],
+      "keySigns": [
+          "Formation ovalaire bien limitée dans le tissu cellulo-graisseux sous-cutané (superficiel par rapport au fascia)",
+          "Signal parfaitement homogène identique à la graisse sous-cutanée sur toutes les séquences, s'effaçant complètement en Fat-Sat",
+          "Absence de cloison épaisse, de nodule charnu ou de prise de contraste (aspect bénin confirmé en échographie)"
+      ],
+      "explanation": "Un lipome sous-cutané superficiel simple présente un signal strictement identique à celui de la graisse sous-cutanée normale, entouré d'une fine pseudo-capsule, sans septum épais ni composante charnue."
+  },
+  {
+      "id": "mail-104",
+      "title": "Cas Imagerie #104",
+      "region": "epaule",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-104.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la région scapulaire — analysez cette lésion des parties molles en franc hypersignal T2 lobulé comportant des structures serpigineuses et des septa internes.",
+      "diagnosis": "Malformation vasculaire des parties molles périscapulaires (région dorsale)",
+      "synonyms": [
+          "Malformation vasculaire (veineuse / capillaroveineuse) périscapulaire",
+          "Malformation vasculaire des parties molles du dos / épaule",
+          "Angiome / malformation vasculaire des tissus mous"
+      ],
+      "requiredKeywords": [
+          [
+              "malformation",
+              "vasculaire",
+              "veineuse",
+              "angiome",
+              "hémangiome"
+          ]
+      ],
+      "distractors": [
+          "Elastofibrome dorsal sous-scapulaire typique",
+          "Lipome intramusculaire périscapulaire",
+          "Sarcome synoviale de la paroi thoracique"
+      ],
+      "keySigns": [
+          "Lésion lobulée des parties molles périscapulaires en franc hypersignal T2 liquidien/vasculaire",
+          "Architecture cloisonnée avec structures tubulées serpigineuses et prise de contraste progressive/hétérogène",
+          "Évocation d'une malformation vasculaire bénigne à ne pas biopsier à l'aveugle"
+      ],
+      "explanation": "Une masse des parties molles périscapulaires lobulée en très franc hypersignal T2 avec composantes tubulées ou phlébolithes évoque une malformation vasculaire (à bas flux veineux le plus souvent)."
+  },
+  {
+      "id": "mail-105",
+      "title": "Cas Imagerie #105",
+      "region": "dysostose",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-105.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM thoracique en fenêtre osseuse — analysez l'arc costal antérieur droit présentant une plage ostéolytique évolutive et une discontinuité corticale.",
+      "diagnosis": "Lésion osseuse costale évolutive compliquée de microfracture corticale",
+      "synonyms": [
+          "Microfracture / fracture pathologique sur lésion osseuse costale",
+          "Lésion ostéolytique costale droite avec rupture corticale (microfracture)",
+          "Fracture costale sur lésion osseuse focale"
+      ],
+      "requiredKeywords": [
+          [
+              "fracture",
+              "microfracture",
+              "micro-fracture",
+              "ostéolyse",
+              "lésion costale"
+          ],
+          [
+              "côte",
+              "cote",
+              "costale",
+              "costales",
+              "corticale"
+          ]
+      ],
+      "distractors": [
+          "Synostose costale congénitale",
+          "Cal osseux hypertrophique mature non fracturé",
+          "Dysplasie fibreuse costale quiescente intacte"
+      ],
+      "keySigns": [
+          "Remaniement ostéolytique évolutif d'un arc costal droit comparativement aux examens antérieurs",
+          "Corticale amincie, irrégulière et discontinue par endroits traduisant une microfracture pathologique",
+          "Corrélation directe avec des douleurs costales antérieures focales"
+      ],
+      "explanation": "La majoration d'une lésion ostéolytique costale avec amincissement et solution de continuité corticale focale signe une microfracture corticale expliquant les douleurs thoraciques localisées."
+  },
+  {
+      "id": "mail-106",
+      "title": "Cas Imagerie #106",
+      "region": "hanche",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-106.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM glutéale — analysez cette volumineuse masse de signal graisseux pur logée en profondeur sous le muscle grand glutéal.",
+      "diagnosis": "Lipome profond sous-glutéal (tumeur lipomateuse profonde sous le grand glutéal)",
+      "synonyms": [
+          "Lipome profond sous le muscle grand glutéal",
+          "Tumeur lipomateuse profonde glutéale (lipome profond / ALT)",
+          "Lipome profond de la fesse / région glutéale"
+      ],
+      "requiredKeywords": [
+          [
+              "lipome",
+              "lipomateuse",
+              "alt"
+          ],
+          [
+              "profond",
+              "profonde",
+              "glutéal",
+              "gluteal",
+              "fesse",
+              "fessier"
+          ]
+      ],
+      "distractors": [
+          "Schwannome du nerf sciatique",
+          "Abcès profond de la loge glutéale",
+          "Hématome sous-glutéal post-traumatique"
+      ],
+      "keySigns": [
+          "Masse bien circonscrite de signal graisseux homogène (hypersignal T1, effacement en Fat-Sat) siégeant sous le muscle grand glutéal",
+          "Localisation profonde sous-aponévrotique imposant une preuve histologique (recherche d'amplification MDM2 pour éliminer une ALT)",
+          "Guidage préférentiel de la microbiopsie sous scanner plutôt qu'en échographie du fait de la profondeur et de l'isoéchogénicité"
+      ],
+      "explanation": "Les tumeurs lipomateuses profondes sous-glutéales doivent être biopsiées (MDM2) pour distinguer un lipome profond d'une tumeur lipomateuse atypique (ALT), préférentiellement sous contrôle TDM en raison de leur mauvaise visibilité échographique en profondeur."
+  },
+  {
+      "id": "mail-107",
+      "title": "Cas Imagerie #107",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-107.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du rachis thoracique — analysez l'œdème en miroir antérieur des plateaux T5-T6, les remaniements graisseux chroniques, l'érosion rétromarginale antérieure et les coins vertébraux œdémateux.",
+      "diagnosis": "Spondylodiscite inflammatoire aseptique de Romanus / Andersson (spondyloarthrite axiale thoracique T5-T6)",
+      "synonyms": [
+          "Spondylodiscite aseptique d'Andersson / poussée inflammatoire de spondyloarthrite (SpA) thoracique",
+          "Atteinte rachidienne inflammatoire de spondyloarthrite axiale (lésions de Romanus et Andersson en T5-T6)",
+          "Spondyloarthrite thoracique active (T5-T6) vs discopathie inflammatoire"
+      ],
+      "requiredKeywords": [
+          [
+              "spondyloarthrite",
+              "spa",
+              "andersson",
+              "romanus",
+              "inflammatoire",
+              "discopathie"
+          ],
+          [
+              "thoracique",
+              "dorsal",
+              "t5",
+              "t6",
+              "rachis",
+              "plateaux"
+          ]
+      ],
+      "distractors": [
+          "Spondylodiscite infectieuse pyogène avec abcès épidural",
+          "Métastase ostéolytique isolée de T5",
+          "Fracture traumatique en tear-drop thoracique"
+      ],
+      "keySigns": [
+          "Œdème osseux en miroir de la portion antérieure des plateaux vertébraux T5-T6 avec érosion rétromarginale antérieure et remaniements graisseux chroniques associés",
+          "Coins vertébraux antérieurs œdémateux étagés (lésions de Romanus) témoignant d'une activité inflammatoire rachidienne",
+          "Discret œdème des parties molles prévertébrales sans collection abcédée, imposant toutefois d'éliminer une infection avant biothérapie"
+      ],
+      "explanation": "L'association d'un œdème en miroir antérieur des plateaux T5-T6 avec érosion rétromarginale, transformation graisseuse chronique, multiples coins vertébraux inflammatoires (Romanus) et absence d'abcès oriente vers une atteinte axiale de spondyloarthrite (lésion d'Andersson)."
+  },
+  {
+      "id": "mail-108",
+      "title": "Cas Imagerie #108",
+      "region": "genou",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-108.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du genou — comparez les nodules synoviaux postérieurs rehaussés avec la formation sous-patellaire non rehaussée apparue dans l'épanchement.",
+      "diagnosis": "Synovite villonodulaire (TTCG) du genou avec caillot intra-articulaire sous-patellaire",
+      "synonyms": [
+          "Caillot intra-articulaire sous-patellaire sur synovite villonodulaire (TTCG) du genou",
+          "Synovite villonodulaire (SVN / TTCG) du genou avec piège d'un caillot intra-articulaire antérieur",
+          "TTCG du genou compliquée d'hémarthrose avec caillot"
+      ],
+      "requiredKeywords": [
+          [
+              "caillot",
+              "synovite",
+              "villonodulaire",
+              "svn",
+              "ttcg"
+          ],
+          [
+              "genou",
+              "patella",
+              "sous-patellaire",
+              "intra-articulaire"
+          ]
+      ],
+      "distractors": [
+          "Ostéochondromatose synoviale primitive calcifiée",
+          "Lipome arborescent du cul-de-sac sous-quadricipital",
+          "Corps étranger ostéochondral fracturaire"
+      ],
+      "keySigns": [
+          "Prolifération synoviale nodulaire postérieure prenant intensément le contraste après injection (synovite villonodulaire / TTCG confirmée)",
+          "Formation nodulaire antérieure sous-patellaire sans prise de contraste après gadolinium ni artefact de blooming typique : caillot d'hémarthrose",
+          "Nécessité de comparer les séquences injectées (soustraction) et de contrôler la régression du caillot à distance"
+      ],
+      "explanation": "Dans le suivi d'une synovite villonodulaire (TTCG) du genou, un caillot sanguin intra-articulaire secondaire à une hémarthrose peut mimer une extension antérieure tumorale : l'absence de rehaussement après injection de gadolinium permet de le différencier des nodules synoviaux actifs."
+  },
+  {
+      "id": "mail-109",
+      "title": "Cas Imagerie #109",
+      "region": "genou",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-109.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la cuisse distale et du creux poplité — analysez ces nodules sous-cutanés douloureux à centre graisseux entourés d'une coque fibreuse / calcifiée et d'une infiltration inflammatoire.",
+      "diagnosis": "Cytostéatonécrose sous-cutanée calcifiée (fat necrosis) de la cuisse / région poplitée",
+      "synonyms": [
+          "Cytostéatonécrose (fat necrosis) sous-cutanée",
+          "Stéatonécrose sous-cutanée calcifiée",
+          "Nécrose graisseuse sous-cutanée (panniculite / fat necrosis)"
+      ],
+      "requiredKeywords": [
+          [
+              "cytostéatonécrose",
+              "cytosteatonecrose",
+              "stéatonécrose",
+              "steatonecrose",
+              "fat necrosis",
+              "nécrose graisseuse"
+          ]
+      ],
+      "distractors": [
+          "Myosite ossifiante circonscrite intramusculaire",
+          "Sarcome pléomorphe indifférencié sous-cutané",
+          "Malformation artério-veineuse superficielle"
+      ],
+      "keySigns": [
+          "Nodules sous-cutanés multiples douloureux centrés par un signal graisseux conservé en T1",
+          "Couronne périphérique irrégulière en hyposignal T1/T2 correspondant à de la fibrose et à de fines calcifications visibles en radiographie",
+          "Infiltration œdémateuse périlésionnelle de l'hypoderme pouvant mimer une lésion tumorale ou infectieuse"
+      ],
+      "explanation": "La cytostéatonécrose sous-cutanée (fat necrosis) associe des nodules hypodermiques douloureux à centre graisseux entourés d'une coque fibreuse et de fines calcifications dystrophiques, pseudo-tumoraux cliniquement mais caractéristiques en IRM."
+  },
+  {
+      "id": "mail-110",
+      "title": "Cas Imagerie #110",
+      "region": "genou",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-110.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM sagittale du genou — analysez la pseudo-masse inflammatoire et œdémateuse strictement développée au sein du coussinet graisseux quadricipital (suprapatellaire).",
+      "diagnosis": "Conflit du coussinet graisseux suprapatellaire (suprapatellar fat pad impingement)",
+      "synonyms": [
+          "Suprapatellar fat pad impingement (conflit de la graisse suprapatellaire)",
+          "Infiltration mécanique œdémateuse du coussinet graisseux quadricipital (suprapatellaire)",
+          "Syndrome d'impingement du coussinet graisseux suprapatellaire"
+      ],
+      "requiredKeywords": [
+          [
+              "suprapatellaire",
+              "supra-patellaire",
+              "quadricipital",
+              "suprapatellar"
+          ],
+          [
+              "graisse",
+              "graisseux",
+              "coussinet",
+              "fat pad",
+              "conflit",
+              "impingement"
+          ]
+      ],
+      "distractors": [
+          "Synovite villonodulaire (TTCG) antérieure du genou",
+          "Sarcome synovial intra-articulaire",
+          "Rupture complète du tendon quadricipital"
+      ],
+      "keySigns": [
+          "Hypertrophie pseudo-tumorale œdémateuse du coussinet graisseux suprapatellaire (quadricipital) en franc hypersignal T2 Fat-Sat et hyposignal T1",
+          "Effet de masse convexe vers l'arrière sur le récessus sous-quadricipital avec prise de contraste inflammatoire après gadolinium",
+          "Absence de dépôt d'hémosidérine en T2* : lésion purement mécanique bénigne (« Don't touch lesion ») ne nécessitant ni biopsie ni exérèse"
+      ],
+      "explanation": "Le conflit du coussinet graisseux suprapatellaire (suprapatellar fat pad impingement) réalise une pseudo-masse œdémateuse et hypervasculaire au pôle supérieur de la patella qui peut en imposer à tort pour une tumeur synoviale, alors qu'il s'agit d'une pathologie mécanique bénigne."
+  },
+  {
+      "id": "mail-111",
+      "title": "Cas Imagerie #111",
+      "region": "genou",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-111.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du genou — analysez cette formation allongée purement graisseuse sans composante tissulaire rehaussée longeant un axe vasculo-nerveux.",
+      "diagnosis": "Lésion lipomateuse profonde sur un axe vasculo-nerveux du genou (lipome / fibrolipohamartome)",
+      "synonyms": [
+          "Lésion graisseuse bénigne sur un trajet vasculo-nerveux du genou",
+          "Lipome profond périvasculaire / périnerveux du genou",
+          "Tumeur lipomateuse profonde sans contingent charnu du genou"
+      ],
+      "requiredKeywords": [
+          [
+              "lipome",
+              "lipomateuse",
+              "graisseuse",
+              "fibrolipohamartome"
+          ],
+          [
+              "genou",
+              "nerveux",
+              "vasculaire",
+              "profond",
+              "profonde"
+          ]
+      ],
+      "distractors": [
+          "Anévrisme thrombosé de l'artère poplitée",
+          "Kyste poplité de Baker rompu",
+          "Synovialosarcome poplité"
+      ],
+      "keySigns": [
+          "Formation longitudinale de signal graisseux pur suivant un axe vasculo-nerveux jusqu'au-dessus du genou",
+          "Absence totale de nodule tissulaire non adipeux ou de prise de contraste après injection de gadolinium",
+          "Caractère non contributif d'une biopsie percutanée sur une lésion purement graisseuse périvasculo-nerveuse"
+      ],
+      "explanation": "Une lésion allongée purement graisseuse sans composante tissulaire rehaussée disposée le long d'un trajet vasculo-nerveux du genou correspond à une lésion lipomateuse bénigne (lipome profond ou hamartome lipomateux) ne relevant pas d'une biopsie à risque vasculo-nerveux."
+  },
+  {
+      "id": "mail-112",
+      "title": "Cas Imagerie #112",
+      "region": "hanche",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-112.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du bassin — analysez cette vaste lésion osseuse infiltrante de l'aile iliaque droite avec rupture corticale et extension aux parties molles.",
+      "diagnosis": "Lésion osseuse maligne agressive de l'aile iliaque droite (métastase / plasmocytome / sarcome osseux)",
+      "synonyms": [
+          "Tumeur osseuse maligne agressive de l'aile iliaque droite",
+          "Métastase ostéolytique / plasmocytome / chondrosarcome de l'aile iliaque",
+          "Lésion osseuse agressive de l'os iliaque"
+      ],
+      "requiredKeywords": [
+          [
+              "maligne",
+              "agressive",
+              "métastase",
+              "metastase",
+              "plasmocytome",
+              "sarcome",
+              "tumeur"
+          ],
+          [
+              "iliaque",
+              "bassin",
+              "hanche"
+          ]
+      ],
+      "distractors": [
+          "Îlot condensant bénin de l'aile iliaque",
+          "Ostéose iliaque condensante bénigne",
+          "Kyste osseux essentiel solitaire"
+      ],
+      "keySigns": [
+          "Remplacement médullaire extensif de l'aile iliaque droite en hyposignal T1 franc et hypersignal T2 hétérogène",
+          "Effraction corticale et extension tissulaire dans les parties molles adjacentes",
+          "Indication de microbiopsie osseuse sous scanner par voie postérieure et de scanner TAP de bilan d'extension"
+      ],
+      "explanation": "Une lésion osseuse infiltrante de l'aile iliaque avec destruction corticale et masse des parties molles est typiquement agressive (métastase, plasmocytome ou sarcome osseux primitif) et impose une microbiopsie scanno-guidée par voie postérieure (respectant la voie d'abord chirurgicale) ainsi qu'un bilan d'extension TAP."
+  },
+  {
+      "id": "mail-113",
+      "title": "Cas Imagerie #113",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-113.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM cervicale — analysez cette masse tissulaire profonde de la région latéro-cervicale droite venant au contact direct des racines du plexus brachial.",
+      "diagnosis": "Masse tissulaire cervicale profonde au contact du plexus brachial (TBGNP / tumeur desmoïde)",
+      "synonyms": [
+          "Tumeur des gaines nerveuses périphériques (TBGNP / schwannome) ou tumeur desmoïde cervicale au contact du plexus brachial",
+          "Masse cervicale profonde du plexus brachial (schwannome / desmoïde)",
+          "Tumeur des parties molles cervicales au contact des racines du plexus brachial"
+      ],
+      "requiredKeywords": [
+          [
+              "tbgnp",
+              "schwannome",
+              "desmoïde",
+              "desmoide",
+              "plexus",
+              "tumeur"
+          ],
+          [
+              "cervicale",
+              "cervical",
+              "plexus",
+              "brachial",
+              "rachis"
+          ]
+      ],
+      "distractors": [
+          "Kyste branchial latéro-cervical purement liquidien",
+          "Lipome cervical postérieur simple",
+          "Adénopathie réactionnelle banale infracentimétrique"
+      ],
+      "keySigns": [
+          "Masse tissulaire profonde de la région cervicale droite située au contact étroit des racines émergentes du plexus brachial",
+          "Signal tissulaire hétérogène en T2 avec prise de contraste après injection",
+          "Diagnostic différentiel principal entre tumeur bénigne des gaines nerveuses périphériques (TBGNP) et tumeur desmoïde, justifiant une microbiopsie sous scanner prudente"
+      ],
+      "explanation": "Une masse tissulaire profonde latéro-cervicale indolore au contact des racines du plexus brachial fait discuter en priorité une tumeur des gaines nerveuses (TBGNP) ou une tumeur desmoïde, nécessitant une microbiopsie radioguidée sous TDM."
+  },
+  {
+      "id": "mail-114",
+      "title": "Cas Imagerie #114",
+      "region": "hanche",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-114.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM abdomino-pelvienne — analysez cette collection liquidienne bien limitée située en avant de la hanche le long du tendon et du corps charnu de l'ilio-psoas.",
+      "diagnosis": "Bursite ilio-pectinée (épanchement de la bourse du psoas / collection du muscle iliaque)",
+      "synonyms": [
+          "Bursite ilio-pectinée (épanchement de la bourse du psoas)",
+          "Collection liquidienne de la bourse du psoas / muscle iliaque",
+          "Distension liquidienne de la bourse ilio-psoas"
+      ],
+      "requiredKeywords": [
+          [
+              "bourse",
+              "bursite",
+              "épanchement",
+              "epanchement",
+              "collection"
+          ],
+          [
+              "psoas",
+              "ilio-psoas",
+              "ilio-pectinée",
+              "iliopectinee",
+              "iliaque"
+          ]
+      ],
+      "distractors": [
+          "Récidive tumorale solide de chondrosarcome pelvien",
+          "Anévrisme de l'artère fémorale commune",
+          "Hernie inguinale étranglée à contenu digestif"
+      ],
+      "keySigns": [
+          "Collection hypodense liquidienne bien limitée développée dans le compartiment de la bourse ilio-pectinée et du muscle iliaque en avant de la capsule coxo-fémorale",
+          "Refoulement antérieur du pédicule vasculaire ilio-fémoral sans masse charnue hypervasculaire",
+          "Diagnostic différentiel rassurant d'une récidive tumorale dans un contexte de surveillance post-opératoire pelvienne"
+      ],
+      "explanation": "L'épanchement de la bourse ilio-pectinée (bourse du psoas) ou collection liquidienne du muscle iliaque se traduit au scanner par une masse hypodense antérieure à la hanche refoulant les vaisseaux fémoraux, à ne pas confondre avec une récidive tumorale."
+  },
+  {
+      "id": "mail-115",
+      "title": "Cas Imagerie #115",
+      "region": "genou",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-115.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du genou — analysez cette masse tissulaire profonde bien circonscrite mais hypervasculaire appliquée directement contre le bord médial de la métaphyse fémorale distale.",
+      "diagnosis": "Masse tissulaire profonde juxta-corticale de la métaphyse fémorale distale (synovialosarcome / malformation vasculaire)",
+      "synonyms": [
+          "Synovialosarcome juxta-articulaire / malformation vasculaire profonde du fémur distal",
+          "Tumeur profonde des parties molles au contact de la métaphyse fémorale distale",
+          "Masse tissulaire suspecte juxta-corticale fémorale distale (indication de biopsie)"
+      ],
+      "requiredKeywords": [
+          [
+              "synovialosarcome",
+              "sarcome",
+              "malformation",
+              "mav",
+              "tumeur",
+              "masse"
+          ],
+          [
+              "fémur",
+              "femur",
+              "fémorale",
+              "métaphyse",
+              "genou"
+          ]
+      ],
+      "distractors": [
+          "Kyste poplité de Baker typique",
+          "Ostéochondrome pédiculé bénin du fémur distal",
+          "Bursite de la patte d'oie purement liquidienne"
+      ],
+      "keySigns": [
+          "Masse tissulaire profonde des parties molles appliquée au contact du bord médial de la métaphyse distale du fémur",
+          "Hypersignal T2 hétérogène et rehaussement tissulaire franc après injection de gadolinium, sans phlébolithe typique en échographie",
+          "Présentation classique d'une lésion profonde juxta-articulaire chez l'adolescent/adulte jeune imposant une microbiopsie écho-guidée pour éliminer un synovialosarcome"
+      ],
+      "explanation": "Toute masse tissulaire profonde non graisseuse juxta-corticale près du genou chez un sujet jeune, même bien circonscrite, doit faire éliminer en priorité un synovialosarcome (en l'absence de phlébolithes typiques de MAV) par une microbiopsie écho-guidée en centre référent."
+  },
   {
       "id": "mail-83",
       "title": "Cas Imagerie #83",
