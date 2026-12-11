@@ -22,6 +22,12 @@ export const MODALITIES = [
 
 // Référentiel complet de diagnostics ostéo-articulaires du Cotten (36 chapitres) + classiques pour l'autocomplétion
 export const DIAGNOSIS_DICTIONARY = [
+  "Prothèse massive du genou (reconstruction de chondrosarcome) avec épanchement persistant (indication d'IRM SEMAC)",
+  "Dactylite du 2e rayon (index) avec synovite métacarpo-phalangienne (sans ténosynovite ni ostéite)",
+  "Dysplasie fibreuse kystisée de l'humérus proximal",
+  "Malformation vasculaire à flux lent de la cuisse (loge médiale / gracilis)",
+  "Masse tissulaire fortuite de la fosse supra-épineuse entre coracoïde et clavicule (à caractériser en TDM et échographie)",
+  "Arthrite costo-vertébrale droite T5-T6 (œdème osseux congestif rachidien thoracique)",
   "Lésion tumorale paravertébrale droite en T1 (envahissement du plexus brachial)",
   "Lipome sous-cutané superficiel simple de la jambe",
   "Malformation vasculaire des parties molles périscapulaires (région dorsale)",
@@ -213,6 +219,279 @@ export const DIAGNOSIS_DICTIONARY = [
 ];
 
 export const INITIAL_CASES = [
+  {
+      "id": "mail-116",
+      "title": "Cas Imagerie #116",
+      "region": "genou",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-116.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "TDM avec réduction d'artefacts métalliques (iMAR) et radiographie du genou — analysez cette reconstruction par prothèse massive et l'épanchement périprothétique persistant.",
+      "diagnosis": "Prothèse massive du genou (reconstruction de chondrosarcome) avec épanchement persistant (indication d'IRM SEMAC)",
+      "synonyms": [
+          "Prothèse massive du genou sur chondrosarcome avec épanchement persistant",
+          "Épanchement périprothétique sur mégaprothèse de genou (recherche de récidive de chondrosarcome)",
+          "Mégaprothèse tumorale du genou avec épanchement chronique"
+      ],
+      "requiredKeywords": [
+          [
+              "prothèse",
+              "prothese",
+              "mégaprothèse",
+              "megaprothese",
+              "chondrosarcome"
+          ],
+          [
+              "genou",
+              "épanchement",
+              "epanchement",
+              "récidive",
+              "recidive",
+              "semac"
+          ]
+      ],
+      "distractors": [
+          "Prothèse unicompartimentale médiale simple sans épanchement",
+          "Ostéosynthèse par plaque verrouillée d'une fracture du plateau tibial",
+          "Arthrodèse fémoro-tibiale par clou centromédullaire"
+      ],
+      "keySigns": [
+          "Mégaprothèse tumorale de reconstruction du genou (tige centromédullaire fémorale et tibiale avec manchon métallique)",
+          "Épanchement articulaire et périprothétique persistant en regard de la reconstruction, faisant rechercher une récidive locale tumorale ou une complication mécanique/infectieuse",
+          "Indication d'IRM dédiée avec séquences de réduction d'artefacts métalliques (SEMAC) et injection de gadolinium pour dépister une récidive de chondrosarcome dans les parties molles"
+      ],
+      "explanation": "Devant un épanchement persistant autour d'une prothèse massive de reconstruction tumorale (chondrosarcome), l'exploration des parties molles périprothétiques repose sur une IRM dédiée avec séquences anti-artefacts métalliques (SEMAC) et injection de gadolinium afin d'éliminer une récidive locale."
+  },
+  {
+      "id": "mail-117",
+      "title": "Cas Imagerie #117",
+      "region": "main-poignet",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-117.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la main — analysez l'infiltration œdémateuse diffuse des parties molles du 2e rayon (index) et l'articulation métacarpo-phalangienne, en vérifiant la gaine des fléchisseurs et l'os sous-jacent.",
+      "diagnosis": "Dactylite du 2e rayon (index) avec synovite métacarpo-phalangienne (sans ténosynovite ni ostéite)",
+      "synonyms": [
+          "Dactylite de l'index (2e rayon) avec synovite MCP",
+          "Dactylite du 2e doigt sans ténosynovite des fléchisseurs ni ostéite",
+          "Infiltration inflammatoire des parties molles du 2e rayon (dactylite)"
+      ],
+      "requiredKeywords": [
+          [
+              "dactylite",
+              "doigt en saucisse",
+              "synovite"
+          ],
+          [
+              "index",
+              "2e",
+              "deuxième",
+              "main",
+              "rayon",
+              "mcp"
+          ]
+      ],
+      "distractors": [
+          "Phlegmon purulent de la gaine des fléchisseurs avec ostéite de P1",
+          "Tumeur glomique sous-unguéale distale",
+          "Enchondrome soufflant de la phalange proximale"
+      ],
+      "keySigns": [
+          "Épaississement global du 2e rayon avec infiltration œdémateuse diffuse de la graisse sous-cutanée réalisant un aspect de dactylite",
+          "Épanchement et synovite associés de l'articulation métacarpo-phalangienne (MCP) du 2e rayon",
+          "Absence d'épanchement significatif dans la gaine des tendons fléchisseurs (pas de ténosynovite franche) et absence d'argument pour une ostéite ; indication de scanner complémentaire pour rechercher une étiologie microcristalline"
+      ],
+      "explanation": "La dactylite en IRM associe un œdème diffus des tissus mous d'un rayon et une synovite articulaire (ici MCP), sans atteinte centrée sur la gaine des fléchisseurs ni ostéite. En l'absence de porte d'entrée, un scanner complémentaire est utile pour rechercher des dépôts microcristallins."
+  },
+  {
+      "id": "mail-118",
+      "title": "Cas Imagerie #118",
+      "region": "epaule",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-118.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de l'humérus proximal — analysez cette lésion intramédullaire associant des plages kystisées, une composante tissulaire prenant le contraste et un intervalle d'os sain (diagnostic différentiel d'un kyste osseux essentiel).",
+      "diagnosis": "Dysplasie fibreuse kystisée de l'humérus proximal",
+      "synonyms": [
+          "Dysplasie fibreuse à remaniement kystique de l'humérus proximal",
+          "Dysplasie fibreuse kystisée (diagnostic différentiel d'un kyste osseux essentiel)",
+          "Dysplasie fibreuse de l'humérus proximal"
+      ],
+      "requiredKeywords": [
+          [
+              "dysplasie",
+              "fibreuse",
+              "df"
+          ],
+          [
+              "kystisée",
+              "kystisee",
+              "kystique",
+              "humérus",
+              "humerus",
+              "épaule",
+              "epaule"
+          ]
+      ],
+      "distractors": [
+          "Kyste osseux essentiel (unicaméral) pur sans rehaussement intralésionnel",
+          "Ostéosarcome ostéogénique de haut grade avec rupture corticale",
+          "Lipome intra-osseux calcifié pur"
+      ],
+      "keySigns": [
+          "Lésion centromédullaire bien limitée de l'humérus proximal associant des zones kystisées et des portions non kystiques de densité matricielle fibreuse (~40 UH en TDM)",
+          "Prise de contraste intralésionnelle des contingents fibreux en IRM, excluant un simple kyste osseux essentiel (KOE) purement liquidien",
+          "Présence d'un intervalle d'os sain et absence d'agressivité corticale ou d'extension aux parties molles"
+      ],
+      "explanation": "Contrairement au kyste osseux essentiel qui est purement liquidien et ne se rehausse qu'en périphérie, la dysplasie fibreuse kystisée comporte une matrice fibreuse (densité ~40 UH au scanner) présentant un rehaussement intralésionnel en IRM à côté des logettes kystiques."
+  },
+  {
+      "id": "mail-119",
+      "title": "Cas Imagerie #119",
+      "region": "hanche",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-119.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la cuisse (coupes coronale et axiale T2/STIR) — analysez cette masse bien limitée du tiers moyen de la loge médiale (gracilis / long adducteur) en hypersignal T2 hétérogène lobulé.",
+      "diagnosis": "Malformation vasculaire à flux lent de la cuisse (loge médiale / gracilis)",
+      "synonyms": [
+          "Malformation vasculaire veineuse (bas flux) de la cuisse",
+          "Malformation vasculaire à flux lent des parties molles de la cuisse",
+          "Angiome / malformation veineuse intramusculaire de la cuisse"
+      ],
+      "requiredKeywords": [
+          [
+              "malformation",
+              "vasculaire",
+              "veineuse",
+              "angiome",
+              "hémangiome"
+          ],
+          [
+              "flux lent",
+              "bas flux",
+              "cuisse",
+              "gracilis",
+              "adducteur",
+              "parties molles"
+          ]
+      ],
+      "distractors": [
+          "Lipome intramusculaire homogène s'effaçant en STIR",
+          "Myosite ossifiante circonscrite à coque calcique périphérique",
+          "Hématome musculaire récent sur déchirure myo-aponévrotique"
+      ],
+      "keySigns": [
+          "Formation bien délimitée des parties molles au tiers moyen de la cuisse, développée au contact des fibres du gracilis / long adducteur",
+          "Franc hypersignal T2 / STIR lobulé et cloisonné à contenu hétérogène avec structures vasculaires serpigineuses",
+          "Fines calcifications intralésionnelles (phlébolithes) au scanner, typiques d'une malformation vasculaire à bas flux (ne pas biopsier à l'aveugle, avis vasculaire spécialisé)"
+      ],
+      "explanation": "Une masse des parties molles de la cuisse bien limitée, lobulée en hypersignal T2/STIR hétérogène et contenant de petites calcifications (phlébolithes) au scanner est caractéristique d'une malformation vasculaire à flux lent (veineuse), contre-indiquant une biopsie inutile."
+  },
+  {
+      "id": "mail-120",
+      "title": "Cas Imagerie #120",
+      "region": "epaule",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-120.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de l'épaule — repérez cette masse tissulaire de découverte fortuite située entre le processus coracoïde et la clavicule, à la partie supérieure de la fosse supra-épineuse.",
+      "diagnosis": "Masse tissulaire fortuite de la fosse supra-épineuse entre coracoïde et clavicule (à caractériser en TDM et échographie)",
+      "synonyms": [
+          "Masse des parties molles de la fosse supra-épineuse (entre coracoïde et clavicule)",
+          "Lésion tissulaire fortuite de la région coraco-claviculaire / supra-épineuse",
+          "Tumeur des parties molles de la loge supra-épineuse (malformation vasculaire / TBGNP à caractériser)"
+      ],
+      "requiredKeywords": [
+          [
+              "masse",
+              "tumeur",
+              "lésion",
+              "lesion",
+              "malformation",
+              "schwannome",
+              "tbgnp"
+          ],
+          [
+              "supra-épineux",
+              "supra-épineuse",
+              "supra-epineuse",
+              "coracoïde",
+              "coracoide",
+              "clavicule",
+              "épaule",
+              "epaule"
+          ]
+      ],
+      "distractors": [
+          "Kyste arthrosynovial de l'échancrure spino-glénoïdienne sur lésion SLAP",
+          "Rupture transfixiante rétractée du tendon du supra-épineux",
+          "Calcification tendineuse d'hydroxyapatite intratendineuse"
+      ],
+      "keySigns": [
+          "Masse profonde des parties molles de découverte fortuite logée entre le processus coracoïde et la clavicule, à la partie supérieure de la loge du supra-épineux",
+          "Absence de signe neurologique déficitaire (EMG négatif) malgré la proximité anatomique de la région coraco-claviculaire",
+          "Complément indispensable par TDM (recherche d'érosion, de scalloping osseux ou de phlébolithes) et échographie (compressibilité, vascularisation Doppler) avant toute indication de biopsie"
+      ],
+      "explanation": "Devant une masse tissulaire profonde fortuite de la fosse supra-épineuse entre coracoïde et clavicule, une caractérisation par scanner (scalloping osseux, érosion, phlébolithes) et échographie (compressibilité, Doppler) est indispensable avant d'envisager une biopsie."
+  },
+  {
+      "id": "mail-121",
+      "title": "Cas Imagerie #121",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-121.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du rachis thoracique (fenêtrage serré) — recherchez un discret œdème osseux inflammatoire en regard de l'articulation costo-vertébrale droite T5-T6.",
+      "diagnosis": "Arthrite costo-vertébrale droite T5-T6 (œdème osseux congestif rachidien thoracique)",
+      "synonyms": [
+          "Arthrite costo-vertébrale T5-T6 droite (spondyloarthrite axiale)",
+          "Arthrite vertébro-costale congestive T5-T6 droite",
+          "Œdème osseux inflammatoire de l'articulation costo-vertébrale droite"
+      ],
+      "requiredKeywords": [
+          [
+              "costo-vertébrale",
+              "costovertebrale",
+              "costo vertébrale",
+              "vertébro-costale",
+              "vertebro-costale",
+              "arthrite"
+          ],
+          [
+              "thoracique",
+              "dorsal",
+              "t5",
+              "t6",
+              "rachis",
+              "spondyloarthrite",
+              "droite"
+          ]
+      ],
+      "distractors": [
+          "Fracture-tassement ostéoporotique aiguë du corps vertébral",
+          "Hémangiome vertébral typique bénin en hypersignal T1 et T2",
+          "Métastase pédiculaire ostéolytique avec recul du mur postérieur"
+      ],
+      "keySigns": [
+          "Discret hypersignal œdémateux sous-chondral focal en regard de l'articulation costo-vertébrale droite à l'étage T5-T6",
+          "Anomalie subtile nécessitant un fenêtrage serré pour être mise en évidence et interprétée avec prudence",
+          "À confronter aux contraintes mécaniques de la cyphose thoracique et aux autres signes axiaux de spondyloarthrite (coins antérieurs, discopathies)"
+      ],
+      "explanation": "L'arthrite costo-vertébrale thoracique se manifeste par un œdème osseux focal autour de la jonction tête costale / corps vertébral (ici à droite en T5-T6). Lorsqu'elle est très discrète (visible uniquement en fenêtrage serré), sa valeur diagnostique d'activité inflammatoire doit être pondérée avec le contexte mécanique."
+  },
   {
       "id": "mail-102",
       "title": "Cas Imagerie #102",
