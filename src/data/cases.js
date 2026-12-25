@@ -22,6 +22,25 @@ export const MODALITIES = [
 
 // Référentiel complet de diagnostics ostéo-articulaires du Cotten (36 chapitres) + classiques pour l'autocomplétion
 export const DIAGNOSIS_DICTIONARY = [
+  "Tumeur ténosynoviale à cellules géantes (TTCG / synovite villonodulaire) de la cheville",
+  "Masse superficielle des parties molles cervicales droites (probable tumeur des gaines nerveuses / TBGNP)",
+  "Hernie intraspongieuse inflammatoire latérale du plateau inférieur de L5 sur discopathie (piège pseudo-infectieux)",
+  "Hémangiome (angiome) vertébral bénin de L1 (piège pseudo-métastatique en IRM)",
+  "Ostéome ostéoïde de l'extrémité distale du radius (poignet)",
+  "Fracture-tassement vertébrale ostéoporotique hyperalgique de L1 (indication de cimentoplastie)",
+  "Lésion ostéolytique épiphysaire pure kystique du tibia proximal (TCG / kyste osseux anévrismal / chondroblastome)",
+  "Synovite villonodulaire (TTCG) du genou sur fond de gonarthrose",
+  "Protrusion discale foraminale gauche L2-L3 avec conflit radiculaire L3 gauche",
+  "Rétrécissement canalaire lombaire serré (canal lombaire étroit) en L4-L5",
+  "Thrombose veineuse superficielle sous-malléolaire médiale (cheville / pied)",
+  "Malformation vasculaire intramusculaire du muscle grand glutéal gauche",
+  "Histiocytofibrome géant proliférant de l'épaule avec atteinte cutanée/sous-cutanée et recrutement vasculaire",
+  "Comblement tissulaire solide du creux poplité en regard des coques condyliennes (bilan de primitif d'angiosarcome)",
+  "Sarcome d'Ewing de l'articulation sacro-iliaque avec envahissement de l'aileron sacré",
+  "Tumeur bénigne des gaines des nerfs périphériques (schwannome) sous-cutanée rétro-malléolaire médiale",
+  "Plexite radique brachiale gauche (IRM 3D STIR MIP du plexus brachial)",
+  "Tumeur ténosynoviale à cellules géantes (TTCG / synovite villonodulaire) du coude avec effet de blooming",
+  "Anomalie de signal bénigne intramédullaire de la diaphyse humérale à contenu graisseux (sans encoche endostée)",
   "Prothèse massive du genou (reconstruction de chondrosarcome) avec épanchement persistant (indication d'IRM SEMAC)",
   "Dactylite du 2e rayon (index) avec synovite métacarpo-phalangienne (sans ténosynovite ni ostéite)",
   "Dysplasie fibreuse kystisée de l'humérus proximal",
@@ -219,6 +238,855 @@ export const DIAGNOSIS_DICTIONARY = [
 ];
 
 export const INITIAL_CASES = [
+  {
+      "id": "mail-122",
+      "title": "Cas Imagerie #122",
+      "region": "jambe-cheville-pied",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-122.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la cheville (coupes axiales DP Fat-Sat) — analysez cette prolifération tissulaire péri-articulaire et ténosynoviale lobulée à composante en hyposignal.",
+      "diagnosis": "Tumeur ténosynoviale à cellules géantes (TTCG / synovite villonodulaire) de la cheville",
+      "synonyms": [
+          "Synovite villonodulaire (SVN / TTCG) de la cheville",
+          "Tumeur à cellules géantes des gaines tendineuses de la cheville",
+          "TTCG péri-articulaire de la cheville"
+      ],
+      "requiredKeywords": [
+          [
+              "ttcg",
+              "synovite",
+              "villonodulaire",
+              "svn",
+              "cellules géantes",
+              "cellules geantes"
+          ],
+          [
+              "cheville",
+              "ténosynoviale",
+              "tenosynoviale",
+              "pied"
+          ]
+      ],
+      "distractors": [
+          "Kyste arthrosynovial pur liquidien de la cheville",
+          "Lipome péri-malléolaire superficiel",
+          "Ténosynovite liquidienne simple des fibulaires"
+      ],
+      "keySigns": [
+          "Masse tissulaire péri-articulaire lobulée de la cheville développée au contact des gaines tendineuses et de la synoviale",
+          "Signal tissulaire hétérogène comportant des zones en franc hyposignal liées aux dépôts d'hémosidérine",
+          "Indication de confirmation histologique par microbiopsie échoguidée avant prise en charge chirurgicale"
+      ],
+      "explanation": "Une masse tissulaire lobulée péri-articulaire ou ténosynoviale de la cheville en bas signal hétérogène (dépôts d'hémosidérine) est hautement évocatrice de tumeur ténosynoviale à cellules géantes (TTCG / synovite villonodulaire), confirmée par microbiopsie échoguidée."
+  },
+  {
+      "id": "mail-123",
+      "title": "Cas Imagerie #123",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-123.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM cervicale — analysez cette lésion ovalaire très superficielle des parties molles cervicales droites, accessible à une microbiopsie échoguidée.",
+      "diagnosis": "Masse superficielle des parties molles cervicales droites (probable tumeur des gaines nerveuses / TBGNP)",
+      "synonyms": [
+          "Tumeur bénigne des gaines des nerfs périphériques (TBGNP / schwannome) cervicale superficielle",
+          "Masse tissulaire superficielle des parties molles cervicales (indication de biopsie échoguidée)",
+          "Schwannome / neurofibrome cervical superficiel"
+      ],
+      "requiredKeywords": [
+          [
+              "tbgnp",
+              "tngnp",
+              "schwannome",
+              "nerf",
+              "gaines",
+              "masse",
+              "tumeur"
+          ],
+          [
+              "cervicale",
+              "cervical",
+              "superficielle",
+              "cou",
+              "parties molles"
+          ]
+      ],
+      "distractors": [
+          "Lipome sous-cutané homogène purement graisseux",
+          "Abcès cervical collecté avec cellulite extensive",
+          "Hernie discale cervicale foraminalisée"
+      ],
+      "keySigns": [
+          "Formation tissulaire bien circonscrite, très superficielle dans les parties molles cervicales latérales droites",
+          "Aspect compatible avec une tumeur des gaines des nerfs périphériques (TBGNP / schwannome) sans infiltration agressive des plans profonds",
+          "Accessibilité directe en échographie permettant une microbiopsie échoguidée rapide pour preuve histologique de bénignité"
+      ],
+      "explanation": "Devant une masse tissulaire bien limitée des parties molles cervicales superficielles faisant évoquer une tumeur des gaines nerveuses (TBGNP), sa topographie très superficielle la rend directement accessible à une microbiopsie échoguidée pour confirmer la bénignité."
+  },
+  {
+      "id": "mail-124",
+      "title": "Cas Imagerie #124",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-124.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM lombaire — analysez cette encoche du plateau inférieur de L5 entourée d'œdème osseux, sans atteinte en miroir de S1 ni anomalie des parties molles.",
+      "diagnosis": "Hernie intraspongieuse inflammatoire latérale du plateau inférieur de L5 sur discopathie (piège pseudo-infectieux)",
+      "synonyms": [
+          "Hernie intraspongieuse (nodule de Schmorl) inflammatoire de L5 sur discopathie",
+          "Hernie intraspongieuse congestive du plateau inférieur de L5 (non infectieuse)",
+          "Nodule de Schmorl aigu / inflammatoire lombaire (L5)"
+      ],
+      "requiredKeywords": [
+          [
+              "hernie",
+              "intraspongieuse",
+              "schmorl",
+              "discopathie"
+          ],
+          [
+              "l5",
+              "plateau",
+              "inflammatoire",
+              "lombaire",
+              "rachis"
+          ]
+      ],
+      "distractors": [
+          "Spondylodiscite infectieuse L5-S1 avec abcès épidural",
+          "Métastase ostéolytique de L5 avec envahissement des parties molles",
+          "Chordome sacré lytique invasif"
+      ],
+      "keySigns": [
+          "Invagination focale (hernie intraspongieuse) latérale du plateau vertébral inférieur de L5 en continuité avec une discopathie L5-S1",
+          "Œdème osseux périlésionnel réactionnel localisé au seul plateau de L5 (absence d'atteinte en miroir du plateau supérieur de S1)",
+          "Absence totale d'épaississement des parties molles prévertébrales et d'abcès ou de collection épidurale, écartant une spondylodiscite"
+      ],
+      "explanation": "Une hernie intraspongieuse inflammatoire (nodule de Schmorl congestif) sur discopathie peut mimer une spondylodiscite ou une lésion suspecte : l'absence d'atteinte en miroir du plateau adjacent, d'épaississement des parties molles et de collection redresse le diagnostic."
+  },
+  {
+      "id": "mail-125",
+      "title": "Cas Imagerie #125",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-125.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM lombaire — analysez cette lésion corporéale bien limitée de L1 en hypersignal T2, parfois source d'inquiétude en diffusion dans un contexte oncologique.",
+      "diagnosis": "Hémangiome (angiome) vertébral bénin de L1 (piège pseudo-métastatique en IRM)",
+      "synonyms": [
+          "Angiome vertébral bénin de L1",
+          "Hémangiome vertébral atypique / bénin de L1",
+          "Angiome corporéal vertébral lombaire"
+      ],
+      "requiredKeywords": [
+          [
+              "angiome",
+              "hémangiome",
+              "hemangiome"
+          ],
+          [
+              "vertébral",
+              "vertebral",
+              "l1",
+              "rachis",
+              "bénin",
+              "benin"
+          ]
+      ],
+      "distractors": [
+          "Métastase vertébrale ostéolytique évolutive avec recul du mur postérieur",
+          "Spondylodiscite infectieuse aiguë T12-L1",
+          "Fracture-tassement récente de L1"
+      ],
+      "keySigns": [
+          "Lésion focale bien limitée du corps vertébral de L1 en hypersignal T2 et isosignal/hypersignal T1 selon sa richesse graisseuse, pouvant garder un hypersignal modéré en diffusion (effet T2 shine-through)",
+          "Absence d'extension corticale, d'épidurite ou d'hypermétabolisme en TEP-FDG",
+          "Stabilité stricte comparativement aux examens antérieurs confirmant un angiome vertébral bénin"
+      ],
+      "explanation": "L'hémangiome vertébral (en particulier lorsqu'il est pauvre en graisse / atypique) peut présenter un isosignal T1 et un hypersignal T2/diffusion mimant une métastase en contexte oncologique ; l'architecture trabéculaire typique, l'absence de fixation TEP et la stabilité dans le temps affirment sa bénignité."
+  },
+  {
+      "id": "mail-126",
+      "title": "Cas Imagerie #126",
+      "region": "main-poignet",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-126.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "Imagerie du poignet — recherchez un petit nidus ostéolytique bien limité entouré d'ostéosclérose réactionnelle au niveau de l'extrémité distale du radius.",
+      "diagnosis": "Ostéome ostéoïde de l'extrémité distale du radius (poignet)",
+      "synonyms": [
+          "Ostéome ostéoïde du radius distal",
+          "Ostéome ostéoïde du poignet",
+          "OO de l'extrémité distale du radius"
+      ],
+      "requiredKeywords": [
+          [
+              "ostéome",
+              "osteome",
+              "ostéoïde",
+              "osteoide",
+              "nidus"
+          ],
+          [
+              "radius",
+              "poignet",
+              "distal",
+              "distale"
+          ]
+      ],
+      "distractors": [
+          "Kyste synovial dorsal du poignet",
+          "Fracture occulte du scaphoïde carpien",
+          "Enchondrome diaphysaire de la première phalange"
+      ],
+      "keySigns": [
+          "Petit foyer ostéolytique bien circonscrit (nidus) de l'extrémité distale du radius avec ostéocondensation périphérique réactionnelle",
+          "Indication d'IRM dynamique injectée (protocole ostéome ostéoïde) pour objectiver le rehaussement artériel précoce et fugace du nidus ainsi que l'œdème médullaire",
+          "Lésion accessible à un traitement curatif percutané par thermoablation (radiofréquence ou cryoablation)"
+      ],
+      "explanation": "L'ostéome ostéoïde de l'extrémité distale du radius se traduit par un petit nidus entouré de sclérose et d'œdème réactionnel ; il est confirmé en TDM/IRM dynamique (rehaussement précoce du nidus) et traité efficacement par radiofréquence ou cryoablation percutanée."
+  },
+  {
+      "id": "mail-127",
+      "title": "Cas Imagerie #127",
+      "region": "rachis",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 1,
+      "image": "./figures/mails/mail-127.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "Coupe sagittale du rachis thoraco-lombaire — analysez la perte de hauteur du corps vertébral de L1 avec trait de fracture horizontal sans masse épidurale.",
+      "diagnosis": "Fracture-tassement vertébrale ostéoporotique hyperalgique de L1 (indication de cimentoplastie)",
+      "synonyms": [
+          "Fracture-tassement ostéoporotique de L1",
+          "Tassement vertébral de L1 relevant d'une cimentoplastie",
+          "Fracture vertébrale ostéoporotique de L1"
+      ],
+      "requiredKeywords": [
+          [
+              "fracture",
+              "tassement",
+              "cimentoplastie"
+          ],
+          [
+              "l1",
+              "vertébrale",
+              "vertebrale",
+              "ostéoporotique",
+              "osteoporotique",
+              "rachis"
+          ]
+      ],
+      "distractors": [
+          "Spondylolisthésis isthmique L5-S1 isolé",
+          "Hémangiome vertébral bénin non fracturé",
+          "Hernie discale exclue descendante L4-L5"
+      ],
+      "keySigns": [
+          "Tassement corporéal vertébral de la charnière thoraco-lombaire (L1) avec impaction du plateau supérieur et perte de hauteur antérieure",
+          "Respect global du mur postérieur sans recul intracanalaire menaçant ni masse tumorale épidurale",
+          "Indication de vertébroplastie / cimentoplastie antalgique percutanée sous anesthésie locale en cas de douleurs réfractaires aux antalgiques majeurs"
+      ],
+      "explanation": "Une fracture-tassement vertébrale de L1 d'allure ostéoporotique hyperalgique malgré une antalgie de palier 3 représente une indication classique de cimentoplastie (vertébroplastie) percutanée sous anesthésie locale."
+  },
+  {
+      "id": "mail-128",
+      "title": "Cas Imagerie #128",
+      "region": "genou",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-128.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du genou — analysez cette lésion ostéolytique épiphysaire pure du tibia proximal, majoritairement kystique avec une portion inférieure plus tissulaire (cible de biopsie).",
+      "diagnosis": "Lésion ostéolytique épiphysaire pure kystique du tibia proximal (TCG / kyste osseux anévrismal / chondroblastome)",
+      "synonyms": [
+          "Tumeur à cellules géantes (TCG) kystisée / chondroblastome / KOA épiphysaire du tibia proximal",
+          "Lésion épiphysaire lytique kystique du tibia proximal",
+          "TCG / kyste osseux anévrismal épiphysaire du tibia proximal"
+      ],
+      "requiredKeywords": [
+          [
+              "tcg",
+              "cellules géantes",
+              "cellules geantes",
+              "koa",
+              "anévrismal",
+              "anevrismal",
+              "chondroblastome",
+              "épiphysaire",
+              "epiphysaire"
+          ],
+          [
+              "tibia",
+              "genou",
+              "kystique",
+              "lytique",
+              "proximal"
+          ]
+      ],
+      "distractors": [
+          "Infarctus osseux métaphysaire calcifié typique",
+          "Enchondrome diaphysaire indolent",
+          "Kyste poplité de Baker extra-osseux"
+      ],
+      "keySigns": [
+          "Lésion ostéolytique purement épiphysaire du tibia proximal s'étendant jusqu'à l'os sous-chondral",
+          "Composante kystique prédominante associée à une portion inférieure plus tissulaire prenant le contraste",
+          "Gamme diagnostique épiphysaire classique (TCG, chondroblastome, kyste osseux anévrismal secondaire) imposant une microbiopsie scanno-guidée ciblant la composante tissulaire inférieure"
+      ],
+      "explanation": "Devant une lésion ostéolytique épiphysaire pure du tibia proximal à prédominance kystique chez l'adulte jeune, les principaux diagnostics sont la TCG (souvent remaniée en KOA secondaire), le chondroblastome et le KOA ; la microbiopsie sous scanner doit impérativement cibler la portion tissulaire pour être rentable."
+  },
+  {
+      "id": "mail-129",
+      "title": "Cas Imagerie #129",
+      "region": "genou",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-129.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "Radiographie et IRM du genou — repérez la prolifération synoviale intra-articulaire en hyposignal caractéristique (dépôts d'hémosidérine) associée à une gonarthrose.",
+      "diagnosis": "Synovite villonodulaire (TTCG) du genou sur fond de gonarthrose",
+      "synonyms": [
+          "Synovite villonodulaire (SVN) du genou",
+          "Tumeur ténosynoviale à cellules géantes (TTCG) du genou",
+          "SVN / TTCG intra-articulaire du genou avec gonarthrose"
+      ],
+      "requiredKeywords": [
+          [
+              "svn",
+              "synovite",
+              "villonodulaire",
+              "ttcg",
+              "cellules géantes",
+              "cellules geantes"
+          ],
+          [
+              "genou",
+              "gonarthrose",
+              "articulaire"
+          ]
+      ],
+      "distractors": [
+          "Lipome arborescent du cul-de-sac sous-quadricipital",
+          "Ostéochondromatose synoviale calcifiée primitive",
+          "Rupture isolée du ligament croisé antérieur"
+      ],
+      "keySigns": [
+          "Épaississement synovial nodulaire et prolifératif intra-articulaire du genou en hyposignal T1 et T2 lié aux dépôts d'hémosidérine",
+          "Association à des remaniements arthrosiques fémoro-tibiaux (pincement articulaire, ostéophytose)",
+          "Aspect IRM suffisamment typique de synovite villonodulaire (TTCG) ne nécessitant pas d'exploration complémentaire supplémentaire"
+      ],
+      "explanation": "La synovite villonodulaire (tumeur ténosynoviale à cellules géantes) du genou se reconnaît en IRM par une prolifération synoviale nodulaire en franc hyposignal T1/T2 (hémosidérine), parfois associée à une arthrose secondaire ou concomitante."
+  },
+  {
+      "id": "mail-130",
+      "title": "Cas Imagerie #130",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-130.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du rachis lombaire — analysez le foramen intervertébral gauche à l'étage L2-L3 où une saillie discale vient au contact de la racine L3 sortante.",
+      "diagnosis": "Protrusion discale foraminale gauche L2-L3 avec conflit radiculaire L3 gauche",
+      "synonyms": [
+          "Hernie / protrusion discale foraminale gauche L2-L3",
+          "Conflit disco-radiculaire L3 gauche sur protrusion foraminale L2-L3",
+          "Protrusion foraminale L2-L3 gauche"
+      ],
+      "requiredKeywords": [
+          [
+              "protrusion",
+              "hernie",
+              "discale",
+              "conflit"
+          ],
+          [
+              "foraminale",
+              "foraminal",
+              "l2-l3",
+              "l2",
+              "l3",
+              "cruralgie",
+              "lombaire"
+          ]
+      ],
+      "distractors": [
+          "Schwannome intradural de la queue de cheval",
+          "Spondylodiscite infectieuse L2-L3 avec abcès du psoas",
+          "Kyste synovial articulaire postérieur pur"
+      ],
+      "keySigns": [
+          "Débord / protrusion discale focalisée dans le foramen intervertébral gauche de l'étage L2-L3",
+          "Effacement de la graisse périradiculaire foraminale avec conflit direct sur la racine L3 gauche sortante",
+          "Corrélation anatomo-clinique directe avec une cruralgie L3 gauche (déficit du psoas)"
+      ],
+      "explanation": "Une protrusion ou hernie discale foraminale L2-L3 gauche comble la graisse foraminale et comprime la racine sortante L3, expliquant un tableau de cruralgie L3 déficitaire."
+  },
+  {
+      "id": "mail-131",
+      "title": "Cas Imagerie #131",
+      "region": "rachis",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-131.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM lombaire en coupe axiale T2 — évaluez le calibre du fourreau dural et l'effacement du LCS autour des racines de la queue de cheval en L4-L5.",
+      "diagnosis": "Rétrécissement canalaire lombaire serré (canal lombaire étroit) en L4-L5",
+      "synonyms": [
+          "Canal lombaire étroit (sténose canalaire serrée) L4-L5",
+          "Rétrécissement canalaire serré en L4-L5",
+          "Sténose canalaire lombaire dégénérative L4-L5"
+      ],
+      "requiredKeywords": [
+          [
+              "rétrécissement",
+              "retrecissement",
+              "sténose",
+              "stenose",
+              "canal lombaire",
+              "canalaire"
+          ],
+          [
+              "l4-l5",
+              "l4",
+              "l5",
+              "lombaire",
+              "serré",
+              "serre",
+              "étroit",
+              "etroit"
+          ]
+      ],
+      "distractors": [
+          "Épendymome du filum terminale",
+          "Hématome épidural rachidien aigu",
+          "Lipomatose épidurale pure sans arthrose"
+      ],
+      "keySigns": [
+          "Réduction majeure de la surface du sac dural à l'étage L4-L5 par combinaison d'un débord discal antérieur, d'une hypertrophie des ligaments jaunes et d'une arthrose articulaire postérieure",
+          "Disparition quasi complète du liquide cérébrospinal (LCS) périradiculaire avec regroupement serré des racines de la queue de cheval (stade sévère de Schizas)",
+          "Étage électif de la claudication neurogène dégénérative"
+      ],
+      "explanation": "Le rétrécissement canalaire lombaire serré en L4-L5 associe protrusion discale, arthrose inter-apophysaire postérieure et hypertrophie des ligaments jaunes, aboutissant à un effacement du LCS autour des racines de la queue de cheval."
+  },
+  {
+      "id": "mail-132",
+      "title": "Cas Imagerie #132",
+      "region": "jambe-cheville-pied",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-132.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la cheville et du pied (3D T1 FS avec injection de gadolinium) — analysez cette formation tubulée sous-cutanée sous-malléolaire médiale à paroi rehaussée et centre hypointense.",
+      "diagnosis": "Thrombose veineuse superficielle sous-malléolaire médiale (cheville / pied)",
+      "synonyms": [
+          "Thrombose veineuse superficielle (paraphlébite) sous-malléolaire interne",
+          "Thrombose d'une veine superficielle du pied / cheville",
+          "Phlébite superficielle sous-malléolaire médiale"
+      ],
+      "requiredKeywords": [
+          [
+              "thrombose",
+              "thrombus",
+              "phlébite",
+              "phlebite",
+              "veineuse"
+          ],
+          [
+              "superficielle",
+              "malléole",
+              "malleole",
+              "sous-malléolaire",
+              "cheville",
+              "pied"
+          ]
+      ],
+      "distractors": [
+          "Sarcome synovial des parties molles du pied",
+          "Névrome de Morton du 3e espace intermétatarsien",
+          "Tumeur ténosynoviale à cellules géantes du tibial postérieur"
+      ],
+      "keySigns": [
+          "Nodule / cordon sous-cutané sous-malléolaire médial sur le trajet d'une veine superficielle, non rehaussé en son centre (thrombus intraluminal) avec rehaussement pariétal et infiltration inflammatoire périveineuse",
+          "Évocation clinique typique devant une tuméfaction apparue au décours d'un voyage en avion",
+          "Confirmation immédiate et suivi évolutif aisés en échographie-Doppler (veine incompressible à contenu échogène sans flux)"
+      ],
+      "explanation": "Une masse sous-cutanée sous-malléolaire médiale apparue après un vol long-courrier, se présentant en IRM T1 injectée comme une structure vasculaire à centre non rehaussé et rehaussement périveineux, évoque une thrombose veineuse superficielle à confirmer rapidement par échographie-Doppler."
+  },
+  {
+      "id": "mail-133",
+      "title": "Cas Imagerie #133",
+      "region": "hanche",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-133.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la région glutéale — analysez cette lésion intramusculaire bien limitée et lobulée de la partie distale du grand glutéal gauche (hypersignal T2 franc, rehaussement serpigineux, involution graisseuse périphérique).",
+      "diagnosis": "Malformation vasculaire intramusculaire du muscle grand glutéal gauche",
+      "synonyms": [
+          "Malformation vasculaire (veineuse / angiome) intramusculaire du grand fessier",
+          "Malformation vasculaire des parties molles glutéales",
+          "Hémangiome / malformation vasculaire du grand glutéal"
+      ],
+      "requiredKeywords": [
+          [
+              "malformation",
+              "vasculaire",
+              "veineuse",
+              "angiome",
+              "hémangiome"
+          ],
+          [
+              "glutéal",
+              "gluteal",
+              "fessier",
+              "intramusculaire",
+              "hanche"
+          ]
+      ],
+      "distractors": [
+          "Sarcome pléomorphe indifférencié nécrotique profond",
+          "Myxome intramusculaire purement avasculaire",
+          "Abcès pyogène du grand glutéal"
+      ],
+      "keySigns": [
+          "Lésion intramusculaire bien limitée, lobulée (environ 21 mm), siégeant à la partie distale du muscle grand glutéal gauche avec involution graisseuse des fibres musculaires adjacentes",
+          "Hypersignal T1 modéré, très franc hypersignal T2 et rehaussement intralésionnel hétérogène d'aspect serpigineux",
+          "Présence de calcifications (phlébolithes) confirmant le diagnostic de malformation vasculaire bénigne (avis spécialisé en radiologie vasculaire plutôt que biopsie)"
+      ],
+      "explanation": "L'association d'une masse intramusculaire lobulée en franc hypersignal T2, d'un rehaussement serpigineux, d'une involution graisseuse des fibres musculaires adjacentes et de phlébolithes suffit à poser le diagnostic de malformation vasculaire intramusculaire du grand glutéal."
+  },
+  {
+      "id": "mail-134",
+      "title": "Cas Imagerie #134",
+      "region": "epaule",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-134.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de l'épaule (T1 Dixon injecté) — analysez l'extension cutanée et sous-cutanée multifocale du moignon de l'épaule et le recrutement vasculaire hypertrophique associé.",
+      "diagnosis": "Histiocytofibrome géant proliférant de l'épaule avec atteinte cutanée/sous-cutanée et recrutement vasculaire",
+      "synonyms": [
+          "Histiocytofibrome géant proliférant du moignon de l'épaule",
+          "Tumeur cutanée et sous-cutanée extensive de l'épaule (histiocytofibrome géant)",
+          "Atteinte tumorale cutanéo-sous-cutanée multifocale de l'épaule avec hypervascularisation"
+      ],
+      "requiredKeywords": [
+          [
+              "histiocytofibrome",
+              "cutanée",
+              "cutanee",
+              "sous-cutanée",
+              "sous-cutanee",
+              "tumeur"
+          ],
+          [
+              "épaule",
+              "epaule",
+              "proliférant",
+              "proliferant",
+              "vasculaire",
+              "moignon"
+          ]
+      ],
+      "distractors": [
+          "Lipome sous-cutané simple du deltoïde",
+          "Bursite sous-acromio-deltoïdienne liquidienne isolée",
+          "Kyste sébacé épidermoïde unique non rehaussé"
+      ],
+      "keySigns": [
+          "Volumineuse atteinte tissulaire rehaussée du revêtement cutané et sous-cutané du moignon de l'épaule avec lésions satellites cutanées et sous-cutanées à distance",
+          "Hypertrophie de structures vasculaires adjacentes traduisant un recrutement vasculaire tumoral important (à ne pas confondre avec une extension tumorale isolée)",
+          "Bilan d'extension locale crucial en IRM injectée pour évaluer la résécabilité chirurgicale R0 sous traitement systémique"
+      ],
+      "explanation": "L'histiocytofibrome géant proliférant de l'épaule se manifeste en IRM injectée par une infiltration tissulaire cutanée et sous-cutanée étendue pouvant s'accompagner de nodules satellites à distance et d'un recrutement vasculaire hypertrophique, déterminants pour juger la faisabilité d'une résection R0."
+  },
+  {
+      "id": "mail-135",
+      "title": "Cas Imagerie #135",
+      "region": "genou",
+      "modality": "Arthroscanner / TDM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-135.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "Coupe TDM axiale du genou — inspectez attentivement l'espace graisseux du creux poplité en regard des coques condyliennes postérieures.",
+      "diagnosis": "Comblement tissulaire solide du creux poplité en regard des coques condyliennes (bilan de primitif d'angiosarcome)",
+      "synonyms": [
+          "Masse / comblement tissulaire solide du creux poplité",
+          "Lésion tissulaire profonde du creux poplité (recherche de primitif d'angiosarcome)",
+          "Infiltration tissulaire poplitée en regard des coques condyliennes"
+      ],
+      "requiredKeywords": [
+          [
+              "poplité",
+              "poplite",
+              "comblement",
+              "angiosarcome",
+              "masse",
+              "tissulaire"
+          ],
+          [
+              "creux",
+              "condyliennes",
+              "genou",
+              "solide",
+              "primitif"
+          ]
+      ],
+      "distractors": [
+          "Kyste poplité de Baker typique hypodense liquidien",
+          "Fabella ossifiée physiologique du gastrocnémien latéral",
+          "Lipome simple du creux poplité"
+      ],
+      "keySigns": [
+          "Comblement tissulaire solide de l'espace graisseux profond du creux poplité, appliqué en regard des coques condyliennes postérieures",
+          "Densité tissulaire nettement supérieure à celle d'un simple épanchement ou kyste poplité de Baker",
+          "Indication d'IRM ciblée du genou avec injection de gadolinium pour caractérisation complète dans le cadre d'une recherche de tumeur primitive (angiosarcome)"
+      ],
+      "explanation": "La perte de la clarté graisseuse du creux poplité par un comblement de densité tissulaire en regard des coques condyliennes doit faire suspecter une lésion solide profonde (notamment dans un bilan de primitif d'angiosarcome) et conduire à une IRM ciblée injectée."
+  },
+  {
+      "id": "mail-136",
+      "title": "Cas Imagerie #136",
+      "region": "hanche",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-136.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du bassin (T1 injecté) — analysez cette volumineuse lésion agressive centrée sur la région sacro-iliaque et son extension médullaire vers l'aileron sacré et le foramen S1.",
+      "diagnosis": "Sarcome d'Ewing de l'articulation sacro-iliaque avec envahissement de l'aileron sacré",
+      "synonyms": [
+          "Sarcome d'Ewing sacro-iliaque / pelvien",
+          "Tumeur d'Ewing de la sacro-iliaque et de l'aileron sacré",
+          "Sarcome osseux primitif (Ewing) du bassin / sacrum"
+      ],
+      "requiredKeywords": [
+          [
+              "ewing",
+              "sarcome"
+          ],
+          [
+              "sacro-iliaque",
+              "sacro iliaque",
+              "sacré",
+              "sacre",
+              "aileron",
+              "bassin",
+              "s1"
+          ]
+      ],
+      "distractors": [
+          "Sacro-iliite inflammatoire mécanique bénigne",
+          "Ostéose iliaque condensante triangulaire",
+          "Fracture par insuffisance osseuse de l'aileron sacré"
+      ],
+      "keySigns": [
+          "Lésion osseuse maligne infiltrante centrée sur la région sacro-iliaque avec extension aux parties molles adjacentes et rehaussement tissulaire franc",
+          "Analyse critique de l'extension médullaire dans l'aileron sacré et des rapports avec le premier foramen sacré (S1), déterminante pour le niveau de résection chirurgicale",
+          "Difficulté classique en réévaluation post-chimiothérapie néoadjuvante pour distinguer un œdème réactionnel régressif d'un véritable remplacement médullaire tumoral initial"
+      ],
+      "explanation": "Le sarcome d'Ewing pelvien/sacro-iliaque s'accompagne typiquement d'une importante masse des parties molles et d'anomalies de signal médullaire étendues dans l'aileron sacré ; la distinction entre envahissement tumoral vrai et œdème réactionnel autour du foramen S1 est déterminante pour la planification chirurgicale."
+  },
+  {
+      "id": "mail-137",
+      "title": "Cas Imagerie #137",
+      "region": "jambe-cheville-pied",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-137.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de la cheville — analysez cette formation nodulaire bien limitée, sous-cutanée rétro-malléolaire médiale (signe de Tinel clinique), à explorer en échographie pour rechercher une continuité nerveuse.",
+      "diagnosis": "Tumeur bénigne des gaines des nerfs périphériques (schwannome) sous-cutanée rétro-malléolaire médiale",
+      "synonyms": [
+          "Schwannome sous-cutané rétro-malléolaire médial de la cheville",
+          "TBGNP (schwannome) de la région rétro-malléolaire interne",
+          "Tumeur nerveuse bénigne rétro-malléolaire médiale"
+      ],
+      "requiredKeywords": [
+          [
+              "schwannome",
+              "tbgnp",
+              "nerf",
+              "nerveuse",
+              "gaines"
+          ],
+          [
+              "malléolaire",
+              "malleolaire",
+              "rétro-malléolaire",
+              "cheville",
+              "pied",
+              "sous-cutanée"
+          ]
+      ],
+      "distractors": [
+          "Ténosynovite liquidienne simple du tibial postérieur",
+          "Kyste arthrosynovial pur sans prise de contraste",
+          "Bursite rétro-calcanéenne profonde"
+      ],
+      "keySigns": [
+          "Nodule tissulaire bien circonscrit sous-cutané en région rétro-malléolaire médiale de la cheville (topographie du canal tarsien / branches nerveuses superficielles)",
+          "Hypersignal T2 bien limité et rehaussement tissulaire, cliniquement évocateur d'une lésion nerveuse (signe de Tinel positif)",
+          "Complément échographique haute fréquence indispensable pour rechercher la continuité directe avec un filet nerveux (signe de la queue nerveuse) ; à défaut, microbiopsie échoguidée"
+      ],
+      "explanation": "Devant un nodule sous-cutané rétro-malléolaire médial avec signe de Tinel positif, l'hypothèse de schwannome (TBGNP) doit être confirmée en échographie haute fréquence par la mise en évidence de la continuité avec un nerf ; en l'absence de continuité certaine, une microbiopsie est réalisée."
+  },
+  {
+      "id": "mail-138",
+      "title": "Cas Imagerie #138",
+      "region": "epaule",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-138.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM neurographique coronale 3D STIR MIP du plexus brachial — comparez l'épaisseur et le signal des troncs du plexus brachial gauche par rapport au côté droit.",
+      "diagnosis": "Plexite radique brachiale gauche (IRM 3D STIR MIP du plexus brachial)",
+      "synonyms": [
+          "Plexopathie / plexite radique du plexus brachial gauche",
+          "Atteinte post-radique du plexus brachial gauche",
+          "Neuropathie radique du plexus brachial"
+      ],
+      "requiredKeywords": [
+          [
+              "plexite",
+              "plexopathie",
+              "plexus",
+              "radique"
+          ],
+          [
+              "brachial",
+              "gauche",
+              "radique",
+              "post-radique",
+              "épaule",
+              "epaule"
+          ]
+      ],
+      "distractors": [
+          "Avulsion radiculaire traumatique avec pseudoméningocèles",
+          "Schwannome solitaire géant du nerf axillaire",
+          "Rupture de la coiffe des rotateurs sans atteinte plexique"
+      ],
+      "keySigns": [
+          "Séquence neurographique 3D STIR SPACE en reconstruction MIP coronale montrant l'ensemble des racines et troncs du plexus brachial",
+          "Épaississement diffus et hypersignal T2 STIR asymétrique des racines et troncs du plexus brachial gauche sans masse tumorale nodulaire focale",
+          "Aspect caractéristique d'une plexite post-radique (à différencier d'une récidive tumorale infiltrante par l'absence de masse nodulaire et l'analyse après injection)"
+      ],
+      "explanation": "En IRM neurographique 3D STIR MIP, la plexite radique brachiale se traduit par un épaississement régulier et un hypersignal T2 diffus des troncs nerveux dans le champ irradié, sans masse nodulaire tumorale focale."
+  },
+  {
+      "id": "mail-139",
+      "title": "Cas Imagerie #139",
+      "region": "coude",
+      "modality": "IRM",
+      "difficulty": 2,
+      "image": "./figures/mails/mail-139.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM du coude (incluant une séquence en écho de gradient T2*) — analysez la synovite diffuse et le discret artefact de susceptibilité magnétique (« blooming ») dans le récessus postérieur.",
+      "diagnosis": "Tumeur ténosynoviale à cellules géantes (TTCG / synovite villonodulaire) du coude avec effet de blooming",
+      "synonyms": [
+          "Synovite villonodulaire (SVN / TTCG) diffuse du coude",
+          "TTCG du coude avec blooming en T2*",
+          "Synovite villonodulaire du coude"
+      ],
+      "requiredKeywords": [
+          [
+              "ttcg",
+              "svn",
+              "synovite",
+              "villonodulaire",
+              "blooming"
+          ],
+          [
+              "coude",
+              "récessus",
+              "recessus",
+              "diffuse",
+              "hémosidérine"
+          ]
+      ],
+      "distractors": [
+          "Épicondylite latérale simple sans synovite",
+          "Ostéochondromatose synoviale calcifiée primitive",
+          "Bursite olécranienne sous-cutanée isolée"
+      ],
+      "keySigns": [
+          "Prolifération synoviale diffuse intra-articulaire du coude (radiographies standards pouvant rester normales au début)",
+          "Dépôts d'hémosidérine en hyposignal s'accentuant en séquence T2* écho de gradient (effet de « blooming ») au sein du récessus articulaire postérieur",
+          "Argument sémiologique clé orientant vers une tumeur ténosynoviale à cellules géantes (TTCG / synovite villonodulaire)"
+      ],
+      "explanation": "La présence d'une synovite diffuse du coude associée à des dépôts d'hémosidérine produisant un effet de « blooming » en écho de gradient T2* dans le récessus postérieur est caractéristique d'une tumeur ténosynoviale à cellules géantes (synovite villonodulaire), même lorsque les radiographies sont normales."
+  },
+  {
+      "id": "mail-140",
+      "title": "Cas Imagerie #140",
+      "region": "epaule",
+      "modality": "IRM",
+      "difficulty": 3,
+      "image": "./figures/mails/mail-140.jpg",
+      "clinicalContext": "",
+      "questionPrompt": "Quel est votre diagnostic sur cette imagerie ?",
+      "hint": "IRM de l'humérus — analysez cette anomalie de signal intramédullaire diaphysaire stable, comportant du contenu graisseux et respectant totalement la corticale endostée.",
+      "diagnosis": "Anomalie de signal bénigne intramédullaire de la diaphyse humérale à contenu graisseux (sans encoche endostée)",
+      "synonyms": [
+          "Lésion intramédullaire bénigne de la diaphyse humérale à contingent graisseux (piège pseudo-métastatique)",
+          "Îlot de moelle / remaniement graisseux bénin diaphysaire huméral stable",
+          "Anomalie médullaire non suspecte de la diaphyse humérale"
+      ],
+      "requiredKeywords": [
+          [
+              "bénigne",
+              "benigne",
+              "graisseux",
+              "graisseuse",
+              "non suspecte",
+              "médullaire",
+              "intramédullaire"
+          ],
+          [
+              "humérus",
+              "humerus",
+              "humérale",
+              "humerale",
+              "diaphyse",
+              "encoche"
+          ]
+      ],
+      "distractors": [
+          "Métastase ostéolytique agressive avec rupture corticale",
+          "Chondrosarcome central de haut grade avec festonnage endosté profond",
+          "Ostéosarcome diaphysaire à réaction périostée spiculée"
+      ],
+      "keySigns": [
+          "Anomalie de signal focale intramédullaire de la diaphyse humérale comportant une composante graisseuse intralésionnelle (signe fort de bénignité)",
+          "Absence totale d'encoche endostée (scalloping), de rupture corticale ou d'extension aux parties molles, malgré un discret rehaussement",
+          "Stabilité stricte sur le suivi IRM et perte d'hypermétabolisme TEP plaidant pour une lésion bénigne à surveiller plutôt qu'une métastase agressive"
+      ],
+      "explanation": "Une anomalie de signal intramédullaire diaphysaire contenant de la graisse, dépourvue de toute encoche endostée et strictement stable dans le temps (même avec un petit rehaussement) reste rassurante et non spécifique de malignité, justifiant une surveillance rapprochée plutôt qu'un sur-diagnostic métastatique."
+  },
   {
       "id": "mail-116",
       "title": "Cas Imagerie #116",
