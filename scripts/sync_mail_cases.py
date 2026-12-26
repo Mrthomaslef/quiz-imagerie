@@ -83,9 +83,11 @@ def redact_all_text(image_path: Path):
         pad = 6 + pass_num * 2
         for b in boxes:
             x0 = max(0, int(b["x"] * w) - pad)
-            y0 = max(0, int(b["y"] * h) - pad)
+            # Marge verticale proportionnelle : la ligne voisine (nom, date) ne doit pas dépasser du cache
+            pad_y = max(pad, int(b["h"] * h * 0.8))
+            y0 = max(0, int(b["y"] * h) - pad_y)
             x1 = min(w, int((b["x"] + b["w"]) * w) + pad)
-            y1 = min(h, int((b["y"] + b["h"]) * h) + pad)
+            y1 = min(h, int((b["y"] + b["h"]) * h) + pad_y)
             draw.rectangle([x0, y0, x1, y1], fill=(0, 0, 0))
         im.save(image_path, "JPEG", quality=95)
 

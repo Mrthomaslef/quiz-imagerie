@@ -12,25 +12,40 @@ guard let nsImage = NSImage(contentsOfFile: imagePath),
     exit(1)
 }
 
-let request = VNRecognizeTextRequest()
-request.recognitionLevel = .accurate
-request.usesLanguageCorrection = false
-
-let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
-try? handler.perform([request])
-
 var boxes: [[String: Double]] = []
-if let observations = request.results {
-    for obs in observations {
-        if obs.topCandidates(1).first != nil {
-            let bb = obs.boundingBox
-            let x = Double(bb.origin.x)
-            let y = Double(1.0 - bb.origin.y - bb.size.height)
-            let w = Double(bb.size.width)
-            let h = Double(bb.size.height)
-            boxes.append(["x": x, "y": y, "w": w, "h": h])
+
+func collect(_ image: CGImage, border: Double) {
+    let request = VNRecognizeTextRequest()
+    request.recognitionLevel = .accurate
+    request.usesLanguageCorrection = false
+    try? VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
+    let fullW = Double(image.width), fullH = Double(image.height)
+    let srcW = fullW - 2 * border, srcH = fullH - 2 * border
+    for obs in request.results ?? [] where obs.topCandidates(1).first != nil {
+        let bb = obs.boundingBox
+        // Retour aux proportions de l'image d'origine (sans la bordure ajoutée)
+        let x0 = max(0, (Double(bb.minX) * fullW - border) / srcW)
+        let y0 = max(0, ((1 - Double(bb.maxY)) * fullH - border) / srcH)
+        let x1 = min(1, (Double(bb.maxX) * fullW - border) / srcW)
+        let y1 = min(1, ((1 - Double(bb.minY)) * fullH - border) / srcH)
+        if x1 > x0 && y1 > y0 {
+            boxes.append(["x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0])
         }
     }
+}
+
+collect(cgImage, border: 0)
+
+// Second passage agrandi, avec bordure noire : retrouve les textes petits ou coupés par le bord
+let scale = 3, border = 60
+if let ctx = CGContext(data: nil, width: cgImage.width * scale + 2 * border, height: cgImage.height * scale + 2 * border,
+                       bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                       bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) {
+    ctx.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 1))
+    ctx.fill(CGRect(x: 0, y: 0, width: ctx.width, height: ctx.height))
+    ctx.interpolationQuality = .high
+    ctx.draw(cgImage, in: CGRect(x: border, y: border, width: cgImage.width * scale, height: cgImage.height * scale))
+    if let bigger = ctx.makeImage() { collect(bigger, border: Double(border)) }
 }
 
 if let data = try? JSONSerialization.data(withJSONObject: boxes, options: []),
